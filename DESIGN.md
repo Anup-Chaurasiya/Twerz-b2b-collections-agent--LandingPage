@@ -1,4 +1,6 @@
-# VasooliGuard design notes
+# Twerz design notes
+
+The [Twerz logo kit](brand/README.md) contains the outlined masters. Use the horizontal logo with “AI-Powered Receivables” on light backgrounds. The shared `Brand` component uses the copy in `public/twerz.svg`. The folded invoice and speech tail represent a payment conversation. The rupee is transparent negative space.
 
 The founder selected **A — The missed promise** for production. The reference is `.preview/a.html`. All three original concepts stay outside the production build.
 
@@ -11,7 +13,7 @@ Start with “They said Friday. It’s Monday.” The reader is an Indian manufa
 - `src/hero.css` handles the responsive page composition. `src/invoice.css` sizes the documents relative to their shared container. Keep the trace aligned to the note at both breakpoints.
 - Keep one early-access form at `/#pilot`. The invoice demo is fictional and separate from requests. Only an explicit submission can create a record. See [Pilot requests](PILOT.md).
 - The hero’s primary action is Book a demo. Until an approved booking destination is configured, the availability message links to the pilot form. See [SEO and launch settings](SEO.md).
-- The two payment follow-up guides live on separate pages. Keep the first screen focused on VG-1024 and the buyer’s missed promise.
+- The two payment follow-up guides live on separate pages. Keep the first screen focused on TW-1024 and the buyer’s missed promise.
 
 ## Local checks
 
@@ -28,6 +30,6 @@ The fixed sample uses Monday, 15 June 2026 in India. The state model in `src/rec
 
 ## Landing page
 
-The illustration follows the signed challan, Friday’s promise and a possible receipt for VG-1024. The pilot example distinguishes suggested actions from the owner’s decisions. The FAQ uses native disclosures and keeps both payment guides accessible. Until a contact URL is configured, the founder invitation links back to the current sample without resetting it.
+The illustration follows the signed challan, Friday’s promise and a possible receipt for TW-1024. The pilot example distinguishes suggested actions from the owner’s decisions. The FAQ uses native disclosures and keeps both payment guides accessible. Until a contact URL is configured, the founder invitation links back to the current sample without resetting it.
 
 Run `npm run test:landing` for the full page, FAQ keyboard controls, section links and demo return path. Desktop and phone previews are written to `.preview/renders/landing-*.png`.

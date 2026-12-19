@@ -1,12 +1,12 @@
-# VasooliGuard
+# Twerz
 
 **A clearer next step for overdue B2B payments.**
 
-VasooliGuard is a pre-launch product for Indian manufacturers who sell on credit. This repository contains its landing page, an interactive invoice demo, two practical guides, and an early-access request form. The full recovery application is a separate project.
+Twerz is a pre-launch product for Indian manufacturers who sell on credit. This repository contains its landing page, an interactive invoice demo, two practical guides, and an early-access request form. The full recovery application is a separate project.
 
 The demo follows a fictional ₹2,40,000 invoice. Visitors can review a buyer's promise, a claimed transfer, or a missing delivery challan. A payment claim leaves the balance unchanged; only confirming the sample receipt reduces it. The demo does not contact buyers, connect to a bank or accounting system, or process real invoices.
 
-> **Status:** The demo is available for local review. Production lead capture requires a suitable host, private persistent storage, and the decisions in the [launch checklist](LAUNCH.md).
+> **Status** — Local review only. [LANDING_RELEASE.md](LANDING_RELEASE.md) supersedes earlier VPS and staging plans.
 
 ## Run locally
 
@@ -42,6 +42,8 @@ Both Vite servers attach a local form endpoint. The first successful request cre
 npm run typecheck       # TypeScript
 npm run test:demo       # Invoice state and balance logic
 npm run test:pilot      # Form endpoint and storage
+npm run test:worker     # Build, Worker assets and disposable local D1
+npm run test:operations # Isolated backup, restore, retention and quota checks
 npm run test:seo        # Search metadata and discovery
 npm run release:check   # Full local release suite, including browser checks
 ```
@@ -52,9 +54,9 @@ The browser checks require installed Chrome. `release:check` builds the project 
 
 The example settings are documented in [.env.example](.env.example). Leave `NEXT_PUBLIC_SITE_URL` blank for a non-indexable preview. An approved HTTPS origin is required for `npm run build:launch`; `DEMO_CONTACT_URL` is an optional approved public contact or booking URL.
 
-The standalone API uses `PILOT_DATA_DIR` and optionally `PILOT_PORT`. Static hosting alone cannot save requests: production needs a long-running Node process, a same-origin proxy, and private persistent storage, or a replacement durable storage adapter. The local database is not encrypted and does not automatically expire records. Do not expose it through the website.
+The landing target is one public Cloudflare Worker with Static Assets and D1. A scheduled-only Worker handles private backups and monitoring. See [local D1 checks](PILOT.md#cloudflare-and-local-d1) and the [operations runbook](ops/cloudflare/README.md). Vite and the original SQLite tools remain available for local development and legacy data only.
 
-Before collecting real requests, follow [PILOT.md](PILOT.md) and [LAUNCH.md](LAUNCH.md) for hosting, privacy, retrieval, backup, and smoke-test requirements. Review [SEO.md](SEO.md) for public-origin and discovery settings.
+Follow [LANDING_RELEASE.md](LANDING_RELEASE.md) before collecting real requests. Review [SEO.md](SEO.md) for public-origin and discovery settings.
 
 ## Project map
 

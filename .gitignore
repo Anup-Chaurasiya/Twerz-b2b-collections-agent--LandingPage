@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.preview/
+.vite/
+.env*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.local

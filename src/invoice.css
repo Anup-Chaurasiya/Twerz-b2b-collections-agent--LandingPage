@@ -1,0 +1,278 @@
+/* The paper stack, handwriting and trace share one coordinate system. */
+.sample {
+  container-type: inline-size;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-block: var(--space-6);
+}
+.papers {
+  position: relative;
+  height: 89cqw;
+}
+.invoice, .note, .calendar, .papers::before {
+  position: absolute;
+  border: 1px solid #9c917344;
+  box-shadow: 0 2px 3px #402a1117, 0 10px 20px -6px #46380b24;
+}
+.papers::before {
+  content: "";
+  width: 81%;
+  height: 85%;
+  left: 11%;
+  top: 4%;
+  background: #e8e0cc;
+  transform: rotate(6deg);
+  box-shadow: 0 16px 38px -12px #57441430;
+}
+.invoice::before, .note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('./assets/grain.svg');
+  mix-blend-mode: multiply;
+  opacity: .11;
+}
+.invoice {
+  width: 82%;
+  height: 88%;
+  left: 9%;
+  top: 1%;
+  padding: 6.3cqw 6cqw;
+  transform: rotate(1.7deg);
+  font-size: 2.95cqw;
+  line-height: 1.3;
+  background: #fffef9;
+}
+.invoice-heading, .invoice-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.invoice-heading {
+  font-size: 3.9cqw;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  border-bottom: 2px solid;
+  padding-bottom: 2.5cqw;
+}
+.invoice-heading span { font: 500 3.2cqw var(--mono); letter-spacing: .035em; }
+.invoice-item { padding: 3cqw 0; border-bottom: 1px solid #c8c9bf; font-weight: 600; }
+.invoice-item time, .invoice-row { color: #44534b; font-size: 2.65cqw; font-weight: 450; }
+.outstanding {
+  padding: 4.6cqw 0 3cqw;
+  font-size: 7.4cqw;
+  letter-spacing: -.05em;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.paper-label {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: .115em;
+  font-size: 2.17cqw;
+  font-weight: 700;
+  margin-bottom: .8cqw;
+}
+.stamp {
+  position: absolute;
+  right: 5.9cqw;
+  top: 31.3cqw;
+  padding: 1.2cqw .9cqw;
+  color: var(--rust);
+  font: bold 3.12cqw/1.1 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: -.03em;
+  transform: rotate(-8deg);
+  border: .36cqw solid;
+  border-radius: .6cqw;
+}
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 1.8cqw;
+  border-top: 1px dashed #a9ad9f;
+  white-space: nowrap;
+}
+.invoice-row[data-reply] { text-align: center; }
+.invoice-row:last-child { text-align: right; }
+.invoice-row dd { margin-top: .45cqw; font-size: 3.3cqw; color: var(--ink); font-weight: 650; }
+.clip {
+  position: absolute;
+  width: 6.5%;
+  left: 45%;
+  top: -3%;
+  transform: rotate(9deg);
+  filter: drop-shadow(2px 2px 1px #26160044);
+}
+.note {
+  width: 63%;
+  left: 0;
+  bottom: 0;
+  padding: 3.5cqw 4.5cqw;
+  background: repeating-linear-gradient(transparent 0 5.2cqw, #aa8e4529 5.2cqw calc(5.2cqw + 1px)), #fff1b8;
+  transform: rotate(-5deg);
+  color: #153f34;
+  font-size: 2.65cqw;
+  line-height: 1.3;
+}
+.note .paper-label { color: #675226; }
+.note blockquote {
+  font: 560 6.25cqw/1.06 var(--hand);
+  margin-block: 1.1cqw 1.3cqw;
+  letter-spacing: -.035em;
+}
+.calendar {
+  width: 23.5%;
+  bottom: 1%;
+  right: 4%;
+  transform: rotate(5deg);
+  text-align: center;
+  background: #fffefa;
+  border-radius: 1cqw;
+  padding-bottom: 2cqw;
+  line-height: 1;
+  font-size: 2.9cqw;
+  font-weight: 550;
+}
+.calendar span {
+  display: block;
+  color: var(--white);
+  background: var(--emerald);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 2.5cqw;
+  font-weight: 700;
+  padding: 2.5cqw 0 1.4cqw;
+  border-radius: .8cqw .8cqw 0 0;
+}
+.calendar::before, .calendar::after {
+  content: "";
+  position: absolute;
+  top: -1.8cqw;
+  width: 1cqw;
+  height: 3.7cqw;
+  border-radius: 2cqw;
+  background: #504b43;
+  left: 5cqw;
+}
+.calendar::after { left: auto; right: 5cqw; }
+.calendar strong {
+  display: block;
+  font: 500 10.2cqw/.98 var(--heading);
+  margin-top: 2cqw;
+  letter-spacing: -.06em;
+}
+.sample-controls, #sample-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sample-controls { gap: 4cqw; margin-top: 5.1cqw; }
+#sample-caption { gap: var(--space-2); font-size: .875rem; font-weight: 550; }
+.sample summary { list-style: none; }
+.sample summary::-webkit-details-marker { display: none; }
+details:not([open]) .reset-label, details[open] .trace-label { display: none; }
+.result {
+  position: absolute;
+  scroll-margin-bottom: var(--space-4);
+  inset: 100% 0 auto;
+  text-align: center;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.note mark {
+  position: relative;
+  color: inherit;
+  background: none;
+  white-space: nowrap;
+}
+.note mark::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .05em;
+  height: .12em;
+  border-top: max(1.5px, .43cqw) solid var(--emerald);
+  border-radius: 50%;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.trace {
+  position: absolute;
+  width: 28%;
+  left: 44%;
+  top: 78%;
+  opacity: 0;
+  stroke-dasharray: 1;
+  color: var(--emerald);
+  pointer-events: none;
+}
+
+/* These are the final ink marks, including for reduced motion and reset. */
+:is(.is-active, .sample:has(details[open])) {
+  & .note mark::after { transform: scaleX(1); }
+  & .trace { opacity: 1; }
+}
+/* A light pencil mark keeps the two destinations paired without animation. */
+:is(.is-active:has([data-step="check"]:not([hidden])), .sample:has(details[open])) {
+  & .calendar strong, & .invoice-row[data-reply="promise"] dd {
+    --wash: #ffe08b;
+    --rest: 22%;
+  }
+}
+:is(.sample[data-cue="promise"], .sample:has(details[open])) {
+  & mark::after { animation: underline-word 180ms ease-out backwards; }
+  & mark + mark::after { animation-delay: 150ms; }
+  & .trace { animation: draw-trace 420ms 300ms ease-in-out backwards; }
+  & .calendar strong, & [data-reply="promise"] dd { animation: emphasize 520ms 640ms ease-out backwards; }
+}
+.sample[data-cue="receipt"] {
+  & #received { color: var(--emerald); animation: emphasize 440ms ease-out; }
+  & .outstanding [data-outstanding] { animation: emphasize 520ms 180ms ease-out; }
+  & .stamp {
+    color: var(--emerald);
+    animation: stamp-receipt 200ms 340ms ease-out backwards;
+  }
+}
+.calendar strong, .invoice-row dd, .outstanding [data-outstanding] {
+  width: fit-content;
+  background: linear-gradient(var(--wash, #bde9cd) 0 0) 0 80% / 100% var(--rest, 0%) no-repeat;
+}
+.calendar strong, .invoice-row[data-reply] dd { margin-inline: auto; }
+#received { margin-left: auto; }
+@keyframes underline-word { from { transform: scaleX(0); } }
+@keyframes draw-trace {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  5% { opacity: 1; }
+}
+@keyframes emphasize {
+  0% { background-size: 0 70%; }
+  40%, 65% { background-size: 100% 70%; }
+}
+@keyframes stamp-receipt {
+  from { opacity: 0; transform: rotate(-5deg) scale(1.1); }
+}
+
+/* Prioritise legible amounts and invoice details on narrow screens. */
+@container (max-width: 29rem) {
+  .invoice { width: 88%; left: 6%; padding: 5.2cqw 5cqw 0; }
+  .invoice-heading { font-size: 4.25cqw; padding-bottom: 2cqw; }
+  .invoice-heading span { font-size: 3.7cqw; }
+  .invoice-item { padding: 2.6cqw 0; }
+  .invoice-item, .invoice-item time { font-size: 3.55cqw; }
+  .ledger { padding-top: 1.35cqw; }
+  .invoice-row { font-size: 3.35cqw; }
+  .invoice-row dd { font-size: 3.95cqw; }
+  .outstanding { font-size: 8cqw; padding: 3.6cqw 0 1.9cqw; }
+  .stamp { right: 4.75cqw; top: 30.6cqw; font-size: 3.5cqw; }
+  .paper-label { font-size: 2.8cqw; letter-spacing: .07em; }
+  .note { padding: 3cqw 3.5cqw; font-size: 3.3cqw; }
+  .note blockquote { font-size: 6.4cqw; }
+  .calendar { font-size: 3.4cqw; }
+  .calendar span { font-size: 2.86cqw; }
+  .sample-controls { margin-top: 4.6cqw; justify-content: space-between; gap: 1cqw; }
+  .sample-controls .text-action, #sample-caption { font-size: min(3.8cqw, .875rem); letter-spacing: -.02em; }
+  #sample-caption svg { display: none; }
+  .sample .result { font-size: min(3.85cqw, .875rem); }
+}

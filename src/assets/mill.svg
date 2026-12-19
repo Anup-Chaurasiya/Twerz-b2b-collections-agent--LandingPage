@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 172" fill="none" stroke="#61857a" stroke-width=".95" stroke-linejoin="round">
+<defs>
+<pattern id="h" width="4" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V3" stroke-width="1.2"/></pattern>
+<g id="hall" fill="#faf7ee"><path d="M0 80V25L65 0v26L130 0v26l65-26v80Z"/><path d="M0 28 65 3M65 29l65-26M130 29l65-26M0 33h195v6H0Z" fill="url(#h)"/><path d="M6 44h52v13H6Z" fill="url(#h)"/><path d="M71 44h52v13H71Z" fill="url(#h)"/><path d="M136 44h52v13H136Z" fill="url(#h)"/><path d="M2 44v13"/><path d="M10 44v13"/><path d="M18 44v13"/><path d="M26 44v13"/><path d="M34 44v13"/><path d="M42 44v13"/><path d="M50 44v13"/><path d="M58 44v13"/><path d="M66 44v13"/><path d="M74 44v13"/><path d="M82 44v13"/><path d="M90 44v13"/><path d="M98 44v13"/><path d="M106 44v13"/><path d="M114 44v13"/><path d="M122 44v13"/><path d="M130 44v13"/><path d="M138 44v13"/><path d="M146 44v13"/><path d="M154 44v13"/><path d="M162 44v13"/><path d="M170 44v13"/><path d="M178 44v13"/><path d="M186 44v13"/></g>
+<g id="stack" fill="#faf7ee"><path d="M0 130 4 2H15L19 130ZM2 2V-2H17V2Z"/><path d="M11 3h4l4 127h-8Z" fill="url(#h)"/><path d="M1 18H18M1 24H18M0 41H19M0 47H19M6 2 4 130"/></g>
+<g id="tank" fill="#faf7ee"><path d="M3 40V118M13 40V118M38 40V118M48 40V118M3 42 48 76H3L48 42M3 76l45 34H3L48 76M0 38h51v5H0zM0 35V8Q25 -8 51 8v27Q25 44 0 35ZM0 8Q25 17 51 8"/><path d="M29 13 51 8v27l-22 4Z" fill="url(#h)"/></g>
+<g id="pylon"><path d="M20 8l10 24h-10l10-24Z"/><path d="M17 32l16 24h-16l16-24Z"/><path d="M14 56l22 24h-22l22-24Z"/><path d="M11 80l28 24h-28l28-24Z"/><path d="M8 104l34 24h-34l34-24Z"/><path d="M6 126 20 8 25 0 30 8 44 126M10 22H40L25 15ZM5 43H45L25 33ZM0 64H50L25 54Z"/></g>
+<g id="plant"><use href="#stack" x="63" y="15"/><use href="#stack" x="98" y="45"/><use href="#tank" x="271" y="71"/><path d="M0 81h30v20h123v-6h14v-20h66v52H0ZM116 93h14V65h77v9M121 93h14V70h65v5" fill="#faf7ee"/><path d="M3 85h23v16M169 81h62v13h-62zM166 98h65v4h-65z" fill="url(#h)"/><use href="#hall" x="45" y="107"/><use href="#hall" x="238" y="132"/></g>
+</defs>
+<g opacity=".5"><use href="#pylon" x="1240" y="70"/><use href="#pylon" x="423" y="83"/><path d="M190 80Q330 160 433 105Q560 200 810 140M190 88Q330 180 428 127Q560 207 810 145M1010 130Q1150 192 1250 92Q1360 155 1430 75M1020 146Q1150 201 1245 113Q1360 171 1450 88"/><use href="#hall" x="517" y="151"/><use href="#hall" x="975" y="147"/></g>
+<use href="#plant" x="-14"/><use href="#plant" transform="translate(1630 20) scale(-1 1)"/>
+<path d="M201 38q7-3 12 3 4-7 11-7M224 50q4-4 9 1 2-6 8-6M1348 78q6-5 11 2 2-6 10-7"/>
+</svg>

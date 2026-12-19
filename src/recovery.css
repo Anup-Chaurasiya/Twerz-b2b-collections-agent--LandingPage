@@ -1,0 +1,135 @@
+.sample [hidden] { display: none; }
+.slip { color: var(--emerald-dark); font-size: 3cqw; }
+.slip svg { display: block; width: 38%; margin: 2.1cqw auto 1.6cqw; }
+.slip[data-reply="challan"] b { display: block; margin-top: 2.4cqw; font: bold 4cqw var(--mono); }
+.slip[data-reply="challan"] svg { width: 68%; margin: .5cqw auto; }
+
+.recovery {
+  width: min(50%, 35rem);
+  font-variant-numeric: tabular-nums;
+  --demo-gap: clamp(1rem, 2vw, 1.875rem);
+}
+.demo-top, .choices, .demo-actions, .proof div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.demo-top {
+  color: var(--subtle);
+  font-size: .875rem;
+  font-weight: 550;
+  margin-bottom: var(--space-5);
+}
+#back .arrow { rotate: 180deg; }
+#question {
+  font: 455 min(3.65vw, 3.4rem)/1.1 var(--heading);
+  letter-spacing: -.045em;
+}
+.choices { border-bottom: 1px solid var(--rule); margin-top: var(--space-3); }
+.choices label {
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  cursor: pointer;
+  min-height: 3.5rem;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--subtle);
+  font-size: clamp(.875rem, 1.28vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  transition: color var(--feedback), border-color var(--feedback);
+}
+.choices input {
+  margin: 0;
+  width: 1.05em;
+  height: 1.05em;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+.choices label:has(:checked) { border-color: currentColor; color: var(--emerald); }
+.choices label:has(:focus-visible) { outline: 2px solid var(--emerald-dark); outline-offset: 3px; }
+.choices input:focus-visible { outline: none; box-shadow: none; }
+
+/* Let the longest outcome reserve space so neither the choices nor the invoice jump. */
+.outcomes { margin-top: var(--demo-gap); }
+.outcomes, .check-replies { display: grid; }
+:is(.outcomes, .check-replies) > div { grid-area: 1 / 1; }
+:is(.outcomes, .check-replies) > [hidden] { display: block; visibility: hidden; }
+.outcomes h2 {
+  font-size: clamp(1.25rem, 1.95vw, 1.625rem);
+  letter-spacing: -.035em;
+  color: var(--emerald-dark);
+  line-height: 1.22;
+}
+.outcomes h2:focus-visible { outline: 2px solid var(--outline); outline-offset: 3px; }
+.outcomes p, .draft, .proof {
+  font-size: clamp(1rem, 1.37vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--subtle);
+  letter-spacing: -.016em;
+  margin-top: var(--space-2);
+  text-wrap: pretty;
+}
+.outcomes strong { color: var(--ink); white-space: nowrap; }
+.demo-actions, #review, .draft, .proof { margin-top: var(--demo-gap); }
+.demo-actions { gap: var(--space-4); justify-content: start; flex-wrap: wrap; }
+.demo-actions .text-action { text-decoration: underline; text-underline-offset: .26em; }
+.draft { border-left: 3px solid var(--emerald); padding-left: 1em; color: var(--ink); }
+.invoice-id { white-space: nowrap; }
+.draft > span {
+  display: block;
+  font-size: .72em;
+  font-weight: 700;
+  color: var(--emerald);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-bottom: .4em;
+}
+.proof div { border-top: 1px dashed var(--outline); padding-block: .55em; gap: .6em; }
+.proof dd { font-weight: 650; color: var(--ink); text-align: right; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (orientation: landscape) and (max-height: 30rem) {
+  .hero-layout .recovery { --demo-gap: .625rem; }
+  .recovery .demo-top { margin-bottom: 0; }
+  .recovery #question { font-size: 2rem; }
+  .recovery .choices { margin-top: 0; }
+  .recovery .choices label, .recovery .demo-actions .button { min-height: 2.75rem; }
+}
+@media (max-width: 65rem) {
+  .demo-actions { flex-direction: column; gap: 0; align-items: stretch; }
+}
+@media (max-width: 50rem) {
+  .hero-layout.is-active { padding-block: .5rem 3rem; gap: 1.25rem; }
+  .recovery { width: 100%; --demo-gap: .875rem; }
+  .demo-top { font-size: .8125rem; margin-bottom: .625rem; }
+  #question { font-size: min(8.15vw, 2.625rem); }
+  .choices { margin-top: .25rem; }
+  .choices label { gap: .3em; min-height: 2.875rem; font-size: min(3.65vw, 1rem); }
+  .outcomes h2 { font-size: min(5.25vw, 1.375rem); }
+  .outcomes p, .draft, .proof { font-size: .9375rem; margin-top: .4rem; line-height: 1.37; }
+  .draft, .proof { margin-top: var(--demo-gap); }
+  .demo-actions .button, #review { min-height: 2.875rem; font-size: min(3.9vw, 1rem); }
+  .demo-actions .text-action { font-size: .875rem; }
+}
+@media (max-width: 22.5rem) and (max-height: 47rem) {
+  .hero-layout.is-active { padding-block: 0 1rem; gap: .875rem; }
+  .recovery { --demo-gap: .5rem; }
+  .demo-top { margin-bottom: 0; }
+  .choices { margin-top: 0; }
+  .choices label, .demo-actions .button { min-height: 2.75rem; }
+  .outcomes p, .draft, .proof { font-size: .875rem; }
+  .is-active .sample-controls { margin-top: .5rem; }
+}
+@media (min-width: 34rem) and (max-width: 50rem) and (max-height: 30rem) {
+  .demo-actions { flex-direction: row; gap: 1rem; }
+  .demo-actions .button { font-size: .9375rem; }
+}

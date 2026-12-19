@@ -36,7 +36,7 @@ async function key(secret, usage) {
 
 // Authenticated binary envelope: format tag, random IV, ciphertext and GCM tag.
 const tag = encoder.encode(format)
-export async function seal(data, secret) {
+async function seal(data, secret) {
   const iv = crypto.getRandomValues(new Uint8Array(12))
   const plain = encoder.encode(JSON.stringify(data))
   if (plain.length > 6_000_000) throw new Error('capacity')

@@ -1,0 +1,13 @@
+{
+  "name": "Twerz — AI-Powered Receivables",
+  "short_name": "Twerz",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#f8f7f2",
+  "background_color": "#f8f7f2",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

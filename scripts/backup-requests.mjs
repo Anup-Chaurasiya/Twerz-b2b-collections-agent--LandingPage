@@ -1,22 +1,25 @@
 import { DatabaseSync } from 'node:sqlite'
-import { closeSync, mkdtempSync, openSync, renameSync } from 'node:fs'
-import { join } from 'node:path'
-import { databasePath, privateDirectory } from '../server/store.mjs'
+import { closeSync, existsSync, mkdtempSync, openSync, renameSync } from 'node:fs'
+import { basename, join } from 'node:path'
+import { databasePath, openPilotDatabase } from '../server/store.mjs'
+import { attachLedger, storagePaths } from '../server/retention.mjs'
 
 // Require explicit mounts. Never fall back to preview data or overwrite a good copy.
 try {
-  const data = privateDirectory(process.env.PILOT_DATA_DIR)
-  const backups = privateDirectory(process.env.PILOT_BACKUP_DIR)
-  if (data === backups) throw new Error()
-  const source = new DatabaseSync(databasePath(data), { readOnly: true })
+  const { data, backups } = storagePaths(process.env)
+  if (!existsSync(databasePath(data))) throw new Error()
+  const source = openPilotDatabase(data)
   const stamp = new Date().toISOString().replaceAll(':', '-')
   try {
+    attachLedger(source, backups)
     const dir = mkdtempSync(join(backups, stamp + '-'))
     const pending = join(dir, 'snapshot.partial')
     closeSync(openSync(pending, 'wx', 0o600))
-    source.prepare('VACUUM INTO ?').run(pending)
-    const copy = new DatabaseSync(pending, { readOnly: true })
+    source.prepare('VACUUM main INTO ?').run(pending)
+    const copy = new DatabaseSync(pending)
     try {
+      copy.exec('CREATE TABLE pilot_snapshot (name TEXT NOT NULL) STRICT')
+      copy.prepare('INSERT INTO pilot_snapshot VALUES (?)').run(basename(dir))
       if (copy.prepare('PRAGMA integrity_check').get().integrity_check !== 'ok') throw new Error()
       copy.prepare('SELECT contact, first_name, business_name, blocker, created_utc FROM requests LIMIT 0').all()
     } finally {

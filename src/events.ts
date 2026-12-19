@@ -1,14 +1,18 @@
 import type { Scenario } from './recovery'
 
+export const countedEvents = ['page_view', 'demo_started', 'pricing_view', 'booking_click'] as const
+export const countEndpoint = '/api/events'
+
 type BrowserEvent =
-  | { name: 'demo_started' | 'receipt_confirmed_demo' | 'early_access_clicked' }
+  | { name: typeof countedEvents[number] }
+  | { name: 'receipt_confirmed_demo' | 'early_access_clicked' }
   | { name: 'scenario_selected'; scenario: Scenario }
 
 type Sink<T> = (event: T) => void | Promise<void>
 
 declare global {
   interface Window {
-    vasooliGuardEvent?: Sink<BrowserEvent>
+    twerzEvent?: Sink<BrowserEvent>
   }
 }
 
@@ -22,5 +26,5 @@ export async function deliver<T>(sink: Sink<T> | undefined, event: T) {
 }
 
 export function track(event: BrowserEvent) {
-  if (window.vasooliGuardEvent) void deliver(window.vasooliGuardEvent, event)
+  if (window.twerzEvent) void deliver(window.twerzEvent, event)
 }

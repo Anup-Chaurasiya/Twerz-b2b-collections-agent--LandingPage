@@ -19,7 +19,8 @@ function clean(value: unknown, limit: number) {
   return text.length <= limit ? text : ''
 }
 
-function contactKey(text: string) {
+export function contactKey(value: unknown) {
+  const text = clean(value, limits.contact)
   if (text.includes('@')) {
     const [local, domain, extra] = text.toLowerCase().split('@')
     if (extra !== undefined || !domain || !local || local.length > 64 ||
@@ -39,7 +40,7 @@ function contactKey(text: string) {
 export function validate(input: Record<string, unknown>) {
   const firstName = clean(input.firstName, limits.firstName)
   const businessName = clean(input.businessName, limits.businessName)
-  const contact = contactKey(clean(input.contact, limits.contact))
+  const contact = contactKey(input.contact)
   const blocker = input.blocker === undefined ? '' : input.blocker
   const errors: Errors = {}
   if (!/\p{L}/u.test(firstName) || !/^[\p{L}\p{M} .’'\-\u200c\u200d]+$/u.test(firstName)) {

@@ -1,0 +1,20 @@
+[Unit]
+Description=Twerz scheduled task %i
+RequiresMountsFor=/mnt/twerz-data /mnt/twerz-backups
+
+[Service]
+Type=oneshot
+User=twerz
+WorkingDirectory=/srv/twerz/current
+EnvironmentFile=/etc/twerz/site.env
+EnvironmentFile=-/etc/twerz/%i.env
+Environment=NODE_ENV=production
+ExecStartPre=/usr/bin/mountpoint -q /mnt/twerz-data
+ExecStartPre=/usr/bin/mountpoint -q /mnt/twerz-backups
+ExecStart=/usr/bin/node ops/task.mjs %i
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/mnt/twerz-data /mnt/twerz-backups
+ProtectHome=yes
+PrivateTmp=yes

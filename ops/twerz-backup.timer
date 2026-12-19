@@ -1,0 +1,10 @@
+[Unit]
+Description=Twerz nightly backup
+
+[Timer]
+OnCalendar=*-*-* 02:15:00 UTC
+Persistent=true
+Unit=twerz@backup.service
+
+[Install]
+WantedBy=timers.target

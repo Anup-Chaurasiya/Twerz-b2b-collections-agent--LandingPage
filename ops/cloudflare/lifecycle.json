@@ -1,0 +1,8 @@
+{
+  "rules": [{
+    "id": "landing-30-days",
+    "enabled": true,
+    "conditions": { "prefix": "landing/" },
+    "deleteObjectsTransition": { "condition": { "type": "Age", "maxAge": 2592000 } }
+  }]
+}

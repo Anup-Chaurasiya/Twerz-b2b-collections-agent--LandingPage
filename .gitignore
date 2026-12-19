@@ -7,3 +7,11 @@ dist/
 *.sqlite
 *.sqlite-*
 *.local
+
+# Private launch planning and audit material
+/LAUNCH_STATUS.md
+/VASOOLIGUARD_LAUNCH.md
+/launch-kit/
+
+.wrangler/
+.dev.vars*

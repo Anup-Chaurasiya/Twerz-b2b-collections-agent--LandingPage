@@ -1,0 +1,24 @@
+[Unit]
+Description=Twerz loopback API
+After=network.target
+RequiresMountsFor=/mnt/twerz-data /mnt/twerz-backups
+
+[Service]
+User=twerz
+WorkingDirectory=/srv/twerz/current
+EnvironmentFile=/etc/twerz/site.env
+Environment=NODE_ENV=production
+ExecStartPre=/usr/bin/mountpoint -q /mnt/twerz-data
+ExecStartPre=/usr/bin/mountpoint -q /mnt/twerz-backups
+ExecStart=/usr/bin/node --experimental-strip-types server/api.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/mnt/twerz-data /mnt/twerz-backups
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

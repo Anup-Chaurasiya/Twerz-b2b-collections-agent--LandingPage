@@ -16,10 +16,17 @@ for (const mode of ['staging', 'gated', 'public']) {
   assert.equal(stdout.includes('listen 127.0.0.1:80;'), mode !== 'public')
   assert.equal(stdout.includes('X-Robots-Tag "noindex'), mode !== 'public')
   assert.ok(stdout.includes('return 308 ' + origin + '$request_uri;'))
-  assert.ok(stdout.includes('"POST:' + origin + '" 0;'))
   assert.equal(stdout.match(/proxy_pass http:\/\/127\.0\.0\.1:9191;/g).length, 2)
   assert.equal(stdout.match(/client_max_body_size 4k;/g).length, 2)
-  for (const path of ['early-access', 'events']) assert.ok(stdout.includes('location = /api/' + path))
+  for (const path of ['early-access', 'events']) {
+    const guard = [
+      'location = /api/' + path + ' {',
+      'if ($http_origin != "' + origin + '") { set $reject 1; }',
+      'if ($request_method != POST) { set $reject 0; }',
+      'if ($reject = 1) { return 403; }',
+    ]
+    assert.ok(stdout.replace(/\s+/g, ' ').includes(guard.join(' ')), path)
+  }
 }
 assert.notEqual(proxy('unknown').status, 0)
 assert.notEqual(proxy('staging', { ...env, PILOT_PORT: '0' }).status, 0)

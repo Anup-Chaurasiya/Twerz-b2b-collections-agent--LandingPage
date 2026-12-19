@@ -103,7 +103,7 @@ test('only a new commit emits a private, field-free event even if the adapter fa
   assert.deepEqual(events, [{ name: 'pilot_request_saved' }])
 })
 
-test('invalid requests, cross-origin posts, oversized bodies and public reads are rejected', async t => {
+test('invalid requests, cross-origin posts, oversized bodies and public reads are rejected', async () => {
   const dir = privateDir()
   await withApi(dir, async (post, url) => {
     assert.equal((await fetch(url)).status, 405)
@@ -121,7 +121,7 @@ test('invalid requests, cross-origin posts, oversized bodies and public reads ar
   })
 })
 
-test('first request survives restart and rapid duplicate submissions return the same response', async t => {
+test('first request survives restart and rapid duplicate submissions return the same response', async () => {
   const dir = privateDir()
   const success = async response => {
     assert.equal(response.status, 200)
@@ -159,7 +159,7 @@ test('first request survives restart and rapid duplicate submissions return the 
   })
 })
 
-test('private backups reopen independently and never overwrite a previous snapshot', t => {
+test('private backups reopen independently and never overwrite a previous snapshot', () => {
   const dir = privateDir()
   const backups = privateDir()
   function snapshot(destination) {
@@ -189,7 +189,7 @@ test('private backups reopen independently and never overwrite a previous snapsh
   }
 })
 
-test('unavailable storage returns failure without paths or submitted data', async t => {
+test('unavailable storage returns failure without paths or submitted data', async () => {
   const dir = privateDir()
   writeFileSync(databasePath(dir), 'unusable test database')
   await withApi(dir, async post => {
@@ -373,7 +373,7 @@ test('live delivery disabled in local and test contexts, inspection refuses redi
   assert.doesNotMatch(result.stdout + result.stderr, /owner@|Sample Works/i)
 })
 
-test('worker entry point refuses development and test runs before opening storage', t => {
+test('worker entry point refuses development and test runs before opening storage', () => {
   const dir = privateDir()
   for (const NODE_ENV of ['development', 'test']) {
     const result = spawnSync(process.execPath, ['server/worker.mjs'], {

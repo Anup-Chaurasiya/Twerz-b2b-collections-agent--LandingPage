@@ -11,12 +11,18 @@ assert.throws(() => publicSettings({}, true, true), /NEXT_PUBLIC_SITE_URL/)
 for (const origin of ['http://factory.test', testSite + '/subpath', 'https://localhost', 'https://example.test?x=1']) {
   assert.throws(() => publicSettings({ NEXT_PUBLIC_SITE_URL: origin }, true, false))
 }
-assert.throws(() => publicSettings({ DEMO_CONTACT_URL: 'javascript:alert(1)' }, true, false))
+for (const contact of ['bad url', 'javascript:alert(1)', 'http://booking.test/demo',
+  'https://user:secret@booking.test/demo', 'https://localhost/demo', 'https://127.0.0.1/demo']) {
+  assert.throws(() => publicSettings({ DEMO_CONTACT_URL: contact }, true, false))
+}
 assert.equal(publicSettings({ NEXT_PUBLIC_SITE_URL: testSite }, true, false).origin, '')
-for (const live of [false, true]) {
+for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [true, testContact]]) {
   // Even a preview inheriting a site setting must stay out of search results.
   env.NEXT_PUBLIC_SITE_URL = testSite
-  env.DEMO_CONTACT_URL = live ? testContact : ''
+  env.DEMO_CONTACT_URL = contact
+  env.PUBLIC_SUPPORT_EMAIL = contact ? 'help@factory.test' : ''
+  env.PUBLIC_DELETION_EMAIL = contact ? 'remove@factory.test' : ''
+  env.REPLY_TO = 'worker-only@factory.test'
   const result = await build({
     mode: live ? 'launch' : 'production',
     build: { write: false },
@@ -24,7 +30,10 @@ for (const live of [false, true]) {
   })
   const files = new Map(result.output.map(f => [f.fileName, f.source ?? f.code]))
   const pages = [...files.keys()].filter(name => name.endsWith('index.html'))
-  assert.equal(pages.length, 3)
+  assert.deepEqual(pages.sort(), [
+    'contact/index.html', 'index.html', 'outstanding-invoice-tracker/index.html',
+    'payment-reminder-messages/index.html', 'privacy/index.html', 'terms/index.html',
+  ])
   const robots = files.get('robots.txt')
   const sitemap = files.get('sitemap.xml')
   assert.equal(Boolean(sitemap), live)
@@ -41,7 +50,7 @@ for (const live of [false, true]) {
     titles.add(html.match(/<title>(.*?)<\/title>/)[1])
     assert.equal(html.match(/<h1[ >]/g).length, 1)
     assert.ok(html.includes('name="description"'))
-    assert.ok(html.includes('rel="icon" type="image/svg+xml" href="/shield.svg"'))
+    assert.ok(html.includes('rel="icon" type="image/svg+xml" href="/favicon.svg"'))
     assert.ok(html.includes(live ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'))
     assert.equal(html.includes('rel="canonical"'), live)
     if (!live) assert.ok(!html.includes(testSite))
@@ -54,8 +63,28 @@ for (const live of [false, true]) {
     }
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph']
     const page = graph.find(obj => obj['@type'] === 'WebPage')
+    const publisher = graph.find(obj => obj['@type'] === 'Organization')
+    assert.equal(publisher.name, 'Twerz')
+    assert.equal(publisher.logo, (live ? testSite : '') + '/icon-512.png')
+    assert.match(html, /alt="Twerz — AI-Powered Receivables"/)
+    assert.doesNotMatch(html, /vasooliguard|shield\.svg|VG-1024/i)
     assert.equal(page.url, live ? canonical : pathname)
-    if (file !== 'index.html') assert.ok(graph.some(obj => obj['@type'] === 'Article'))
+    const guide = ['/payment-reminder-messages/', '/outstanding-invoice-tracker/'].includes(pathname)
+    assert.equal(graph.some(obj => obj['@type'] === 'Article'), guide)
+    assert.ok(html.includes('property="og:type" content="' + (guide ? 'article' : 'website') + '"'))
+    const footer = html.match(/<footer\b.*?<\/footer>/s)[0]
+    for (const path of ['/privacy/', '/terms/', '/contact/']) assert.ok(footer.includes('href="' + path + '"'))
+    const mailLinks = [...html.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1])
+    const privacy = env.PUBLIC_DELETION_EMAIL || 'privacy@twerz.com'
+    const expectedMail = pathname === '/contact/' ? [env.PUBLIC_SUPPORT_EMAIL || 'support@twerz.com', privacy]
+      : pathname === '/privacy/' ? [privacy] : []
+    if (pathname === '/privacy/') {
+      assert.match(html, /90 days from your original submission/)
+      assert.match(html, /30 days from the creation of each backup/)
+      assert.ok(html.includes('Resend'))
+    }
+    assert.deepEqual(mailLinks, expectedMail.filter(Boolean))
+    assert.ok(!html.includes(env.REPLY_TO))
     const image = readFileSync('public' + new URL(page.image, testSite).pathname)
     assert.equal(image.readUInt32BE(16), 1200)
     assert.equal(image.readUInt32BE(20), 630)
@@ -67,7 +96,8 @@ for (const live of [false, true]) {
       assert.ok(html.includes('name="twitter:image" content="' + page.image + '"'))
     }
     for (const [,href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
-      if (live && href === testContact) continue
+      if (contact && href === contact) continue
+      if (href.startsWith('mailto:')) continue
       const url = new URL(href, testSite + pathname)
       assert.equal(url.origin, testSite)
       const target = files.get(url.pathname.slice(1) + 'index.html')
@@ -76,7 +106,11 @@ for (const live of [false, true]) {
     }
   }
   assert.equal(titles.size, pages.length)
-  assert.equal(files.get('index.html').includes('href="' + testContact + '"'), live)
-  assert.equal(files.get('index.html').includes('id="booking"'), !live)
-  console.log(live ? 'Launch checks passed' : 'Preview checks passed')
+  const home = files.get('index.html')
+  assert.equal(home.split('href="' + testContact + '"').length - 1, contact ? 2 : 0)
+  assert.ok(!home.includes('id="booking"'))
+  assert.ok(home.includes('id="pilot-form"'))
+  assert.ok(home.includes('class="button primary" href="' + (contact || '#pilot') + '"'))
+  assert.ok(home.includes('class="button secondary" href="#demo"'))
+  console.log(live ? 'Launch' : 'Preview', contact ? 'booking' : 'early access', 'passed')
 }

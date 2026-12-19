@@ -9,10 +9,34 @@ const entries = Object.entries(pages).map(([key, page]) => ({
   key, path: page.path, file: resolve('.' + page.path, 'index.html'),
 }))
 
+// Only explicitly public addresses belong in HTML. Never use the worker's inbox settings.
+function publicInbox(value = '') {
+  const address = value.trim()
+  if (address && !/^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(address)) {
+    throw new Error('Public contact settings must be plain email addresses.')
+  }
+  return address
+}
+
 export default defineConfig(({ mode, command }) => {
-  const env = loadEnv(mode, process.cwd(), ['NEXT_PUBLIC_SITE_URL', 'DEMO_CONTACT_URL'])
-  const settings = publicSettings(env, command === 'build', mode === 'launch')
-  function attachLocalApi(server) {
+  const env = loadEnv(mode, process.cwd(), [
+    'NEXT_PUBLIC_SITE_URL', 'DEMO_CONTACT_URL', 'PUBLIC_SUPPORT_EMAIL', 'PUBLIC_DELETION_EMAIL',
+  ])
+  const settings = {
+    ...publicSettings(env, command === 'build', mode === 'launch'),
+    support: publicInbox(env.PUBLIC_SUPPORT_EMAIL) || 'support@twerz.com',
+    deletion: publicInbox(env.PUBLIC_DELETION_EMAIL) || 'privacy@twerz.com',
+  }
+  function attachLocalRoutes(server) {
+    // Match directory-index hosting when someone types a page without its trailing slash.
+    server.middlewares.use((req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+      const [pathname] = req.url.split('?')
+      const entry = entries.find(page => page.path === pathname + '/')
+      if (!entry || entry.path === '/') return next()
+      res.writeHead(308, { Location: entry.path + req.url.slice(pathname.length) })
+      res.end()
+    })
     const { PILOT_DATA_DIR } = loadEnv(mode, process.cwd(), 'PILOT_DATA_DIR')
     server.middlewares.use(earlyAccess(sqliteStore(PILOT_DATA_DIR)))
   }
@@ -57,13 +81,13 @@ export default defineConfig(({ mode, command }) => {
         }
       },
       configureServer(server) {
-        attachLocalApi(server)
+        attachLocalRoutes(server)
         server.middlewares.use('/robots.txt', (_, res) => {
           res.setHeader('Content-Type', 'text/plain')
           res.end('User-agent: *\nDisallow: /\n')
         })
       },
-      configurePreviewServer: attachLocalApi,
+      configurePreviewServer: attachLocalRoutes,
     }],
   }
 })

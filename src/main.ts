@@ -1,3 +1,4 @@
+import './measure'
 import { balances, formatINR, initial, recover, type RecoveryEvent, type Scenario } from './recovery'
 import { enablePilot } from './pilot-form'
 import { track } from './events'
@@ -97,12 +98,6 @@ function enableDemo(root: HTMLElement) {
   })
   if (location.hash === '#demo') showDemo('direct')
 }
-
-// A non-modal popover must not cover the next control in the tab order.
-const booking = document.getElementById('booking')
-booking?.addEventListener('focusout', event => {
-  if (event.relatedTarget instanceof Node && !booking.contains(event.relatedTarget)) booking.hidePopover()
-})
 
 const demo = document.getElementById('demo')
 if (demo) enableDemo(demo)

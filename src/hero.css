@@ -1,4 +1,4 @@
-.masthead, .wordmark, .status, .hero-layout, .actions {
+.masthead, .wordmark, .masthead nav a, .hero-layout, .actions {
   display: flex;
   align-items: center;
 }
@@ -8,20 +8,23 @@
   border-bottom: 1px solid var(--rule);
 }
 .wordmark {
-  gap: .34em;
-  font-size: 1.6875rem;
-  font-weight: 750;
-  letter-spacing: -.05em;
-  line-height: 1;
+  min-height: 2.75rem;
+  flex-shrink: 0;
 }
-.wordmark img { width: 1.33em; height: auto; }
-.status {
-  gap: .65em;
+.wordmark img { width: clamp(10rem, 14vw, 12.6875rem); height: auto; }
+.masthead nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  white-space: nowrap;
+}
+.masthead nav a {
   min-height: 2.75rem;
   font-size: .9375rem;
   font-weight: 550;
   letter-spacing: -.01em;
 }
+.masthead nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.status { gap: .65em; }
 .status::before {
   content: "";
   width: .53em;
@@ -76,8 +79,9 @@
   .actions { gap: var(--space-2); }
 }
 @media (max-width: 50rem) {
-  .wordmark { font-size: 1.3125rem; }
-  .status { font-size: .75rem; }
+  .wordmark img { width: min(47vw, 10.875rem); }
+  .masthead .wordmark img { width: min(39vw, 10.875rem); }
+  .masthead nav a { font-size: .8125rem; }
   .hero::before { opacity: .35; }
   .hero-layout {
     flex-direction: column;
@@ -91,6 +95,7 @@
   .actions { margin-top: 1.375rem; gap: .5625rem; }
 }
 @media (max-width: 22.5rem) {
+  .masthead nav a { font-size: .75rem; }
   .actions { gap: .4rem; }
   .actions .button { padding-inline: .575rem; }
 }
@@ -101,7 +106,7 @@
   .intro h1 { margin-top: var(--space-4); }
 }
 @media (orientation: landscape) and (max-height: 30rem) {
-  .wordmark { font-size: 1.3125rem; }
+  .wordmark img { width: min(47vw, 10.875rem); }
   .hero-layout { padding-block: 1.5rem 2rem; }
   .intro h1 { font-size: clamp(2.375rem, 6.02vw, 3.5rem); margin-block: 1rem .75rem; }
   .actions { margin-top: 1rem; }

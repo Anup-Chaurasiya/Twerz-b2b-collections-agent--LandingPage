@@ -1,3 +1,4 @@
+import { Brand } from './Brand'
 import { Arrow, Play } from './Icons'
 import { pages } from './pages'
 import { Challan, PromiseNote, Receipt, Trail } from './PaperTrail'
@@ -7,7 +8,7 @@ export function FollowUp() {
   return (
     <section id="today" className="follow-up section" aria-labelledby="today-title">
       <div className="container">
-        <p className="eyebrow">Sample invoice · VG-1024</p>
+        <p className="eyebrow">Sample invoice · TW-1024</p>
         <h2 id="today-title">What should I do <em>today?</em></h2>
         <p className="body-copy">The flanges left your shop weeks ago. Before you ask for ₹2,40,000 again, check what’s holding up payment.</p>
         <ol className="sequence">
@@ -43,7 +44,7 @@ export function OwnerDecisions() {
           <p className="body-copy"><strong>In the planned pilot,</strong> you could start with an export of outstanding bills from Tally or Excel. Based on a buyer’s reply, AI could suggest which payment to check first.</p>
         </div>
         <div className="decision-example">
-          <p className="eyebrow">Pilot example · VG-1024</p>
+          <p className="eyebrow">Pilot example · TW-1024</p>
           <blockquote>
             <span lang="hi-Latn">“₹1 lakh transfer kar diya”</span>
             I’ve transferred ₹1 lakh.
@@ -64,15 +65,37 @@ export function OwnerDecisions() {
   )
 }
 
+export const pilotPrice = '₹0'
+export const pilotDuration = '30 days'
+export const proposedPrice = '₹1,499 per business per month'
+
+export function Pricing() {
+  return (
+    <section id="pricing" className="pricing section container columns" aria-labelledby="pricing-title">
+      <div>
+        <p className="eyebrow">Pricing · Guided pilot</p>
+        <h2 id="pricing-title">{pilotPrice} for <em>{pilotDuration}</em></h2>
+      </div>
+      <div>
+        <p className="body-copy">We’ll invite selected businesses to a guided pilot. Your {pilotDuration} start at onboarding.</p>
+        <p className="body-copy">If you choose to continue, the proposed price is <strong>{proposedPrice}</strong>. No card required. No automatic charges.</p>
+        <a className="button primary" href="#pilot">Request early access <Arrow /></a>
+      </div>
+    </section>
+  )
+}
+
 const questions = [
-  ['Who is VasooliGuard for?',
+  ['Who is Twerz for?',
     'Indian manufacturers who supply goods on credit. If you or your accounts team check overdue bills and chase payment dates, the pilot is being designed for you.'],
   ['Can I keep using Tally or Excel?',
     'Yes. The planned pilot could use an export with invoice numbers, due dates and outstanding amounts. The demo doesn’t connect to Tally or read your files.'],
   ['Will trying the demo contact my buyer?',
     'No. Every reply is fictional. Drafts stay on this page. You don’t need to sign in, upload a bill or enter a buyer’s number.'],
   ['Does a promise reduce the outstanding amount?',
-    'No. Even if the buyer says they’ve paid, ₹2,40,000 stays outstanding on VG-1024. Only after you confirm the ₹1,00,000 receipt does the balance fall to ₹1,40,000.'],
+    'No. Even if the buyer says they’ve paid, ₹2,40,000 stays outstanding on TW-1024. Only after you confirm the ₹1,00,000 receipt does the balance fall to ₹1,40,000.'],
+  ['Will I be charged when the pilot ends?',
+    `No. Selected businesses pay ${pilotPrice} for ${pilotDuration} from onboarding. You decide whether to continue. The proposed price is ${proposedPrice}. We don’t ask for a card or charge you automatically.`],
   ['What happens after I request early access?',
     'Anup may contact you to discuss how you follow up on overdue invoices and whether the pilot fits your business. A request doesn’t guarantee a place. Trying the demo doesn’t sign you up.'],
 ]
@@ -110,12 +133,12 @@ export function Pilot({ contact }: { contact: string }) {
             What did they say, and what did you do next? Just tell me the story,
             without names or account details.
           </p>
-          <p className="by-founder">Anup <span>Founder, VasooliGuard</span></p>
+          <p className="by-founder">Anup <span>Founder, Twerz</span></p>
         </div>
         <div id="pilot" className="availability" tabIndex={-1}>
           <PilotForm />
           {contact
-            ? <a className="text-action" href={contact}>Book a demo <Arrow /></a>
+            ? <a className="text-action" data-booking="" href={contact}>Book a demo <Arrow /></a>
             : <a className="text-action" href="#demo"><Play /> Try the sample invoice</a>}
         </div>
       </div>
@@ -123,20 +146,23 @@ export function Pilot({ contact }: { contact: string }) {
   )
 }
 
-export function Footer() {
+export function Footer({ home = false }: { home?: boolean }) {
   return (
     <footer className="site-footer container">
-      <a className="wordmark" href="#top">
-        <img src="/shield.svg" alt="" width="36" height="40" />
-        VasooliGuard
-      </a>
-      <nav aria-label="On this page">
+      <Brand href={home ? '#top' : '/'} />
+      {home && <nav aria-label="On this page">
         <a href="#today">How it works</a>
         <a href="#decisions">Your decisions</a>
+        <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="#pilot">Early access</a>
-      </nav>
+      </nav>}
       <a className="text-action" href="#top">Back to top <Arrow /></a>
+      <nav className="site-links" aria-label="Site information">
+        {[pages.privacy, pages.terms, pages.contact].map(page =>
+          <a key={page.path} href={page.path}>{page.label}</a>
+        )}
+      </nav>
     </footer>
   )
 }

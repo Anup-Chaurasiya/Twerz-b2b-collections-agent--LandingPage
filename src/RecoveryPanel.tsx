@@ -47,7 +47,7 @@ export function RecoveryPanel() {
           <p>Ask when the balance will arrive.</p>
           <div className="draft">
             <span>Draft only · Nothing sent</span>
-            <blockquote>Thank you for the {amount}. When can we expect the remaining <strong data-outstanding /> for <span className="invoice-id">VG-1024?</span></blockquote>
+            <blockquote>Thank you for the {amount}. When can we expect the remaining <strong data-outstanding /> for <span className="invoice-id">TW-1024?</span></blockquote>
           </div>
         </div>
         <div data-step="missing">
@@ -55,19 +55,19 @@ export function RecoveryPanel() {
           <p>Ask the buyer for the payment reference.</p>
           <div className="draft">
             <span>Draft only · Nothing sent</span>
-            <blockquote>We couldn’t trace the {amount} for <span className="invoice-id">VG-1024</span>. Could you please share the UTR or payment reference?</blockquote>
+            <blockquote>We couldn’t trace the {amount} for <span className="invoice-id">TW-1024</span>. Could you please share the UTR or payment reference?</blockquote>
           </div>
         </div>
         <div data-step="locate">
           <h2>Payment reminder paused</h2>
-          <p>The buyer needs the signed delivery challan. Check <strong>DC-118</strong> against VG-1024 before following up.</p>
+          <p>The buyer needs the signed delivery challan. Check <strong>DC-118</strong> against TW-1024 before following up.</p>
           <button className="button primary" id="review" type="button"><DocumentIcon /> Review sample proof</button>
         </div>
         <div data-step="proof">
           <h2>Signed delivery challan · DC-118</h2>
           <p>Payment reminder paused. Check the details before sharing a copy with the buyer.</p>
           <dl className="proof">
-            <div><dt>Invoice</dt><dd>VG-1024 · Machined flanges</dd></div>
+            <div><dt>Invoice</dt><dd>TW-1024 · Machined flanges</dd></div>
             <div><dt>Buyer’s acknowledgement</dt><dd>Signed</dd></div>
           </dl>
         </div>

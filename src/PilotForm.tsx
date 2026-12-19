@@ -1,4 +1,5 @@
 import { Arrow } from './Icons'
+import { pages } from './pages'
 import { blockers, endpoint, limits } from './pilot'
 
 export function PilotForm() {
@@ -37,8 +38,10 @@ export function PilotForm() {
             <p id="blocker-error" className="field-error" />
           </div>
           <p id="pilot-notice">
-            We’ll save these details for the pilot. Anup may contact you by email or phone.
-            Please leave out invoice, buyer and bank details.
+            Twerz keeps your request for 90 days from first submission. Anup may email or call you about the pilot.
+            Leave out invoice, buyer and bank details. Read our <a href={pages.privacy.path}>privacy notice</a> and{' '}
+            <a href={pages.terms.path}>pilot terms</a>. To stop follow-up or remove your details,{' '}
+            <a href={pages.contact.path}>contact us</a>.
           </p>
           <button type="submit" className="button primary">
             <span>Request early access</span> <Arrow />

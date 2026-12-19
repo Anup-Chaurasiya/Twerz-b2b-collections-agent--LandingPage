@@ -1,16 +1,17 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { App } from './App'
 import { Guide } from './Guide'
+import { Information } from './Information'
 import { pages, type PageKey } from './pages'
 
-type Settings = { origin: string; contact: string }
+type Settings = { origin: string; contact: string; support: string; deletion: string }
 
 function Metadata({ id, origin }: { id: PageKey; origin: string }) {
   const page = pages[id]
   const canonical = origin + page.path
   const image = origin + page.image
   const guide = 'heading' in page
-  const publisher = { '@type': 'Organization', '@id': origin + '/#publisher', name: 'VasooliGuard', url: origin + '/' }
+  const publisher = { '@type': 'Organization', '@id': origin + '/#publisher', name: 'Twerz', url: origin + '/', logo: origin + '/icon-512.png' }
   const site = {
     '@type': 'WebSite', '@id': origin + '/#site', url: origin + '/',
     name: publisher.name, inLanguage: 'en-IN', publisher: { '@id': publisher['@id'] },
@@ -32,6 +33,10 @@ function Metadata({ id, origin }: { id: PageKey; origin: string }) {
   return (
     <>
       <title>{page.title}</title>
+      <link rel="icon" href="/favicon.ico" sizes="any" />
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+      <link rel="manifest" href="/site.webmanifest" />
       <meta name="description" content={page.description} />
       <meta name="robots" content={origin ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
       <meta property="og:type" content={guide ? 'article' : 'website'} />
@@ -59,7 +64,9 @@ function Metadata({ id, origin }: { id: PageKey; origin: string }) {
 }
 
 export function render(id: PageKey, settings: Settings) {
-  const page = id === 'home' ? <App contact={settings.contact} /> : <Guide id={id} />
+  const page = id === 'home' ? <App contact={settings.contact} />
+    : id === 'reminders' || id === 'tracker' ? <Guide id={id} />
+    : <Information id={id} support={settings.support} deletion={settings.deletion} booking={settings.contact} />
   return {
     head: renderToStaticMarkup(<Metadata id={id} origin={settings.origin} />),
     body: renderToStaticMarkup(page),

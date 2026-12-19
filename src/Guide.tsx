@@ -1,4 +1,5 @@
 import { Header } from './App'
+import { Footer } from './LandingSections'
 import { Arrow } from './Icons'
 import { pages, type GuideKey } from './pages'
 
@@ -10,7 +11,7 @@ function Reminders() {
         one question the buyer can answer. Check your bank receipts before you write.
       </p>
       <p>
-        In this fictional example, invoice VG-1024 for machined flanges was due on 8 May.
+        In this fictional example, invoice TW-1024 for machined flanges was due on 8 May.
         The buyer promised ₹1 lakh by Friday, 12 June. On Monday, 15 June, the full
         ₹2,40,000 is still outstanding. Here are four drafts for different replies.
       </p>
@@ -19,32 +20,32 @@ function Reminders() {
       <p>Ask about the instalment the buyer promised. Keep the full balance in your records.</p>
       <blockquote>
         Hello, I’m following up on the ₹1,00,000 you mentioned for Friday against
-        VG-1024. Could you confirm when we can expect it?
+        TW-1024. Could you confirm when we can expect it?
       </blockquote>
-      <p lang="hi-Latn">Namaste, VG-1024 ke liye Friday tak ₹1 lakh ki baat hui thi. Payment kab tak ho payega?</p>
+      <p lang="hi-Latn">Namaste, TW-1024 ke liye Friday tak ₹1 lakh ki baat hui thi. Payment kab tak ho payega?</p>
 
       <h2>2. The buyer says they paid</h2>
       <p>Pause the reminder while you match the transfer to a bank entry.</p>
       <blockquote>
         Thanks for the update. We haven’t been able to match the transfer to
-        invoice VG-1024 yet. Could you share the payment reference or UTR?
+        invoice TW-1024 yet. Could you share the payment reference or UTR?
       </blockquote>
-      <p lang="hi-Latn">Thank you. VG-1024 ka payment match karne ke liye UTR share kar sakte hain?</p>
+      <p lang="hi-Latn">Thank you. TW-1024 ka payment match karne ke liye UTR share kar sakte hain?</p>
 
       <h2>3. The buyer needs a signed delivery challan</h2>
       <p>Check the delivery details and signature on DC-118 first. Use this draft only when the correct copy is attached.</p>
       <blockquote>
         I’ve attached signed delivery challan DC-118 for the machined flanges on
-        VG-1024. Could you confirm whether your accounts team can now process the invoice?
+        TW-1024. Could you confirm whether your accounts team can now process the invoice?
       </blockquote>
 
       <h2>4. You’ve confirmed a partial payment</h2>
       <p>Use this version only after the ₹1,00,000 receipt appears in your records.</p>
       <blockquote>
-        Thank you for the ₹1,00,000 payment against VG-1024. That leaves ₹1,40,000
+        Thank you for the ₹1,00,000 payment against TW-1024. That leaves ₹1,40,000
         outstanding. What date should we note for the balance?
       </blockquote>
-      <p>Replace the sample details with the correct figures before you send a message. VasooliGuard doesn’t send these drafts.</p>
+      <p>Replace the sample details with the correct figures before you send a message. Twerz doesn’t send these drafts.</p>
     </>
   )
 }
@@ -63,11 +64,11 @@ function Tracker() {
       </p>
       <h2>Set up one row per invoice</h2>
       <table>
-        <caption>Worked example for VG-1024</caption>
+        <caption>Worked example for TW-1024</caption>
         <thead><tr><th scope="col">Cell</th><th scope="col">Column heading</th><th scope="col">Example</th></tr></thead>
         <tbody>
           {[
-            ['A2', 'Invoice number', 'VG-1024'],
+            ['A2', 'Invoice number', 'TW-1024'],
             ['B2', 'Due date', '8 May 2026'],
             ['C2', 'Invoice amount', '₹2,40,000'],
             ['D2', 'Promised by', '12 Jun 2026'],
@@ -95,7 +96,7 @@ function Tracker() {
       </p>
       <h2>How do you record a part payment?</h2>
       <p>
-        Once you verify ₹1,00,000 against VG-1024, enter that amount in F2. The open balance
+        Once you verify ₹1,00,000 against TW-1024, enter that amount in F2. The open balance
         becomes ₹1,40,000. If another ₹40,000 arrives, update F2 to the cumulative
         ₹1,40,000. The remaining ₹1,00,000 is what you follow up on.
       </p>
@@ -113,10 +114,10 @@ export function Guide({ id }: { id: GuideKey }) {
     <>
       <Header />
       <main className="guide container">
-        <nav aria-label="Breadcrumb"><a href="/">VasooliGuard</a> / Payment follow-up guides</nav>
+        <nav aria-label="Breadcrumb"><a href="/">Twerz</a> / Payment follow-up guides</nav>
         <article>
           <h1>{pages[id].heading}</h1>
-          <p className="byline">By VasooliGuard</p>
+          <p className="byline">By Twerz</p>
           {id === 'reminders' ? <Reminders /> : <Tracker />}
         </article>
         <aside aria-label="Related resources">
@@ -124,6 +125,7 @@ export function Guide({ id }: { id: GuideKey }) {
           <a className="text-action" href={related.path}>{related.heading} <Arrow /></a>
         </aside>
       </main>
+      <Footer />
     </>
   )
 }

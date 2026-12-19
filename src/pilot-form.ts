@@ -25,7 +25,10 @@ export function enablePilot(form: HTMLFormElement) {
   }
 
   function retry(message: string) {
-    alert.textContent = message
+    const fallback = document.createElement('a')
+    fallback.href = '/contact/'
+    fallback.textContent = 'Contact support'
+    alert.replaceChildren(message + ' ', fallback)
     label.textContent = 'Try again'
   }
 
@@ -84,7 +87,4 @@ export function enablePilot(form: HTMLFormElement) {
     }
   })
   fields.disabled = false
-  document.querySelector('#booking a[href="#pilot"]')?.addEventListener('click', () => {
-    document.getElementById('booking')?.hidePopover()
-  })
 }

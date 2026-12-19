@@ -44,6 +44,7 @@ async function checkForm(browser, url, width, height, contact) {
   const expectFailure = async pattern => {
     await page.waitForSelector('#request-error:not(:empty)')
     assert.match(await page.innerText('#request-error'), pattern)
+      assert.equal(await page.getAttribute('#request-error a', 'href'), '/contact/')
     assert.equal(await page.inputValue('#contact'), contact)
     assert.equal(await page.inputValue('#businessName'), 'Sample Works')
     assert.equal(await page.inputValue('#firstName'), 'Asha')
@@ -53,10 +54,8 @@ async function checkForm(browser, url, width, height, contact) {
   }
   await page.goto(url)
   await page.evaluate(() => document.fonts.ready)
-  await hit('.actions > .primary')
-  await hit('#booking a')
+  await hit('.masthead .status')
   await page.waitForURL(url + '#pilot')
-  assert.equal(await page.isVisible('#booking'), false)
   await shot('')
   await page.keyboard.press('Tab')
   assert.ok(await page.locator('#firstName:focus').count())

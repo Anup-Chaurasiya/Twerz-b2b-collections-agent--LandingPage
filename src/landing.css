@@ -73,6 +73,10 @@
 .decision-example dt { color: #a8deca; font-size: .9375rem; font-weight: 650; }
 .decision-example dd { margin-top: .45rem; font-size: var(--size-lead); letter-spacing: -.02em; line-height: 1.45; }
 
+.pricing { border-bottom: 1px solid var(--rule); }
+.pricing .body-copy:first-child { margin-top: 0; }
+.pricing .button { margin-top: var(--space-5); }
+
 .questions { grid-template-rows: auto 1fr; row-gap: var(--space-6); }
 .answers { grid-column: 2; grid-row: 1 / 3; }
 .answers details { border-top: 1px solid var(--rule); }
@@ -122,7 +126,6 @@
   scroll-margin-block-start: var(--space-6);
 }
 .availability .text-action { margin-top: .6rem; }
-#booking a { display: flex; margin-bottom: .5rem; }
 #pilot-form fieldset {
   display: grid;
   gap: 1rem;
@@ -150,6 +153,12 @@
 #pilot-form [aria-invalid=true] { border-color: var(--rust); }
 #pilot-notice, .field-error, #request-error, #request-status { line-height: 1.5; font-size: .90625rem; }
 #pilot-notice { color: var(--subtle); }
+#pilot-notice a, .information p a {
+  color: var(--emerald);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
 .field-error, #request-error { color: var(--rust); font-weight: 550; }
 .field-error:not(:empty) { margin-top: .35rem; }
 #request-error:not(:empty), #request-status:not(:empty) { margin-top: .875rem; }
@@ -157,10 +166,20 @@
 #pilot-form .button { justify-self: start; min-height: 3.25rem; }
 #pilot-form[aria-busy=true] :disabled { cursor: wait; }
 .site-footer, .site-footer nav { display: flex; align-items: center; justify-content: space-between; }
-.site-footer { padding-block: var(--space-6); }
-.site-footer .wordmark { font-size: 1.25rem; }
-.site-footer nav { gap: clamp(1rem, 2.4vw, 2.5rem); font-size: .9375rem; font-weight: 550; }
+.site-footer { padding-block: var(--space-6); flex-wrap: wrap; }
+.site-footer .wordmark img { max-width: 11rem; }
+.site-footer nav { gap: clamp(.75rem, 2vw, 2.5rem); font-size: .9375rem; font-weight: 550; flex-wrap: wrap; }
 .site-footer nav a { padding-block: .8rem; }
+.site-footer .site-links {
+  display: flex;
+  flex-basis: 100%;
+  grid-row: 3;
+  justify-content: center;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
 .site-footer .arrow { rotate: -90deg; }
 .site-footer nav a:hover, .questions nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
@@ -206,6 +225,6 @@
   .site-footer nav { grid-column: 1 / 3; grid-row: 2; flex-wrap: wrap; gap: 0 .625rem; font-size: .875rem; }
   .site-footer .text-action { font-size: .875rem; }
 }
-@media (max-width: 23rem) {
+@media (max-width: 29rem) {
   .site-footer nav { display: grid; grid-template-columns: 1fr auto; }
 }

@@ -4,7 +4,7 @@ import { formatINR, principal, promised } from './recovery'
 function Invoice() {
   return (
     <div className="invoice">
-      <h2 className="invoice-heading">Invoice <span>VG-1024</span></h2>
+      <h2 className="invoice-heading">Invoice <span>TW-1024</span></h2>
       <p className="invoice-item">
         Machined flanges <time dateTime="2026-05-08">Due 8 May 2026</time>
       </p>

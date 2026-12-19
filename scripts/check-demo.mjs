@@ -131,7 +131,7 @@ async function entryPoints(browser) {
   const page = await browser.newPage()
   await page.addInitScript(() => {
     window.events = []
-    window.vasooliGuardEvent = event => {
+    window.twerzEvent = event => {
       window.events.push(event)
       throw new Error('Simulated adapter failure')
     }
@@ -146,7 +146,8 @@ async function entryPoints(browser) {
   assert.equal(await page.innerText('#received'), '₹1,00,000')
   await page.click('#reset')
   await page.click('.masthead .status')
-  assert.deepEqual(await page.evaluate(() => window.events), [
+  assert.deepEqual(await page.evaluate(() => window.events.filter(e => e.name !== 'pricing_view')), [
+    { name: 'page_view' },
     { name: 'demo_started' },
     { name: 'scenario_selected', scenario: 'claim' },
     { name: 'receipt_confirmed_demo' },

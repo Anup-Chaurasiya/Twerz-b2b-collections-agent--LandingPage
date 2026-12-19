@@ -35,6 +35,9 @@ Both Vite servers attach a local form endpoint. The first successful request cre
 | `/` | Landing page, interactive invoice, and early-access form |
 | `/payment-reminder-messages/` | Polite payment follow-up examples |
 | `/outstanding-invoice-tracker/` | Guide to tracking invoices and receipts in Excel |
+| `/privacy/` | Early-access privacy and deletion information |
+| `/terms/` | Website and pilot terms |
+| `/contact/` | Support and data requests |
 
 ## Checks
 
@@ -61,10 +64,9 @@ Follow [LANDING_RELEASE.md](LANDING_RELEASE.md) before collecting real requests.
 ## Project map
 
 - `src/` — page components, styles, invoice demo, and form logic.
-- `server/` — early-access endpoint and SQLite storage.
+- `server/` — early-access endpoint, local SQLite storage and Cloudflare D1 integration.
 - `scripts/` — tests, discovery, private request retrieval, and backup tools.
 - `public/` — fonts, icons, and social sharing images.
-- [VASOOLIGUARD_LANDING.md](VASOOLIGUARD_LANDING.md) — product brief, sample story, and original implementation phases.
 - [DESIGN.md](DESIGN.md) — visual direction and design notes.
 
 Built with React, TypeScript, Vite, and Node.js. The site is pre-rendered into static HTML; interactive parts run in the browser.

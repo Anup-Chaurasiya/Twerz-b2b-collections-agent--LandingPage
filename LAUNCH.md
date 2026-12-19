@@ -19,7 +19,7 @@ Open [the local demo](http://127.0.0.1:4173/#demo). Use fictional details only. 
 ## Prepare the approved release
 
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the approved HTTPS origin only on **both** builder and API. Set optional `DEMO_CONTACT_URL` to a public HTTPS page on the builder or leave it empty. Keep tokens out of both URLs. See [.env.example](.env.example).
-- [ ] Run `npm run build:launch`. Check all three `dist/**/index.html` files against the approved hostname, canonical paths, sharing images and indexing settings. Check the three sitemap URLs and the sitemap line in `dist/robots.txt`. Verify both booking links or the fallback, plus the privacy contact. [Page inventory and caching](SEO.md).
+- [ ] Run `npm run build:launch`. Check all six `dist/**/index.html` files against the approved hostname, canonical paths, sharing images and indexing settings. Check the six sitemap URLs and the sitemap line in `dist/robots.txt`. Verify both booking links or the fallback, plus the privacy contact. [Page inventory and caching](SEO.md).
 - [ ] Save the matched static output, API source, lockfile and configuration reference privately. Keep the previous working release for rollback. This workspace has no Git history to recover a prior build from.
 
 ## Only after explicit deployment approval

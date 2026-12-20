@@ -11,6 +11,7 @@ for (const example of document.querySelectorAll<HTMLElement>('article blockquote
   input.setAttribute('aria-label', language + ' reminder')
   input.rows = 5
   input.defaultValue = example.innerText.trim().replace(/TW-1024/g, '[invoice]').replace(/DC-118/g, '[challan]')
+    .replace(/₹2,40,000/g, '[balance]').replace(/8 May/g, '[due date]').replace(/machined flanges/g, '[goods]')
     .replace(/₹1,40,000/g, '[balance]').replace(/₹1,00,000|₹1 lakh/g, '[amount]').replace(/Friday/g, '[day]')
   const copy = document.createElement('button')
   copy.type = 'button'

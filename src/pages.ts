@@ -30,23 +30,44 @@ export const pages = {
   },
   resources: {
     path: '/resources/', label: 'Resources',
-    title: 'Invoice follow-up templates and Excel tracker | Twerz',
-    description: 'Choose a payment reminder in English or Hinglish, download an Excel tracker or practise checking a partial payment with a fictional invoice.',
+    title: 'B2B collections guides, templates and Excel tracker | Twerz',
+    description: 'Compare collections tools, prepare a Tally export, plan reminders or download a free Excel tracker for your manufacturing business.',
+    ...siteImage,
+  },
+  collections: {
+    path: '/b2b-payment-collection-software-india/',
+    title: 'B2B Payment Collection Software in India | Buyer’s Guide',
+    heading: 'How to choose B2B payment collection software in India',
+    description: 'Compare Excel, accounting reports and collections software. Use five practical tests and a cost example for an Indian manufacturing business.',
+    ...siteImage,
+  },
+  automation: {
+    path: '/automated-payment-reminders-manufacturers/',
+    title: 'Automated Payment Reminders for Manufacturers | Twerz',
+    heading: 'Automated payment reminders for manufacturers',
+    description: 'Plan a reminder schedule around invoice due dates, buyer promises and delivery disputes. See when to pause a message and who should take over.',
+    ...siteImage,
+  },
+  tally: {
+    path: '/tally-payment-follow-up-software/',
+    title: 'Tally Payment Follow-Up Software and Excel Workflow | Twerz',
+    heading: 'Do you need payment follow-up software for Tally?',
+    description: 'Turn a TallyPrime Bills Receivable export into a daily follow-up list. Reconcile part payments and test software for duplicate or stale balances.',
     ...siteImage,
   },
   reminders: {
     path: '/payment-reminder-messages/',
     title: 'Overdue Payment Reminder Messages for B2B Buyers | Twerz',
-    heading: 'Payment reminder messages for overdue invoices',
-    description: 'Use four polite payment follow-up messages for a missed promise, a transfer you can’t trace, a missing challan or an unpaid balance. Includes Hinglish examples.',
+    heading: 'Overdue payment reminder messages for B2B buyers',
+    description: 'Edit and copy six polite WhatsApp and email reminders in English and Hinglish for late invoices, missed promises, partial payments and more.',
     image: '/social/reminders.png',
     alt: 'Twerz guide to payment reminders for overdue B2B invoices.',
   },
   tracker: {
     path: '/outstanding-invoice-tracker/',
-    title: 'How to Track Outstanding Invoices in Excel | Twerz',
-    heading: 'How to track outstanding invoices in Excel',
-    description: 'Build a B2B payment tracker with a due date, buyer promise, confirmed receipts and open balance. Follow a worked manufacturing invoice with Excel formulas.',
+    title: 'Outstanding Invoice Tracker in Excel | Free Download | Twerz',
+    heading: 'Free outstanding invoice tracker in Excel',
+    description: 'Download a free Excel invoice tracker with separate invoices and receipts. Work through part payments, overdue days and buyer promises with example formulas.',
     image: '/social/tracker.png',
     alt: 'Twerz guide to tracking invoice balances and buyer promises in Excel.',
   },
@@ -74,5 +95,5 @@ export const pages = {
 } as const
 
 export type PageKey = keyof typeof pages
-export type GuideKey = 'reminders' | 'tracker'
+export type GuideKey = { [K in PageKey]: typeof pages[K] extends { heading: string } ? K : never }[PageKey]
 export type InformationKey = Exclude<PageKey, 'home' | GuideKey>

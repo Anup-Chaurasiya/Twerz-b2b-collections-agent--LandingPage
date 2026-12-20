@@ -18,6 +18,7 @@ export function Product() {
     <h2>What you can use today</h2>
     <p>The sample uses fixed replies. It has no live AI, Tally sync or bank access. It sends nothing to buyers. Use the <a href={pages.tracker.path}>Excel tracker</a> for your own records and adapt a <a href={pages.reminders.path}>reminder</a> after you check them.</p>
     <h2>What we’re exploring</h2>
+    <p>Comparing options? Use our <a href={pages.collections.path}>five tests for payment collection software</a> before a vendor demo.</p>
     <p>In a guided pilot, an accounts team could start with an outstanding bills export, review buyer promises with Anup and agree a follow-up list. You would still approve every balance change and message.</p>
     <p>Read about <a href="/privacy/#data-handling">data handling</a> before you enquire. Keep real invoices out of the form.</p>
     <a className="text-action" href="/pricing/">See pilot scope and pricing <Arrow /></a>
@@ -65,8 +66,14 @@ export function Resources() {
     <a className="text-action" href={pages.tracker.path}>Excel tracker and worked example <Arrow /></a>
     <p><a download href="/twerz-invoice-tracker.xlsx">Download the Excel workbook (.xlsx)</a></p>
     <h2>Write the next message</h2>
-    <p>Adapt four drafts for a missed date, an untraced transfer, a missing challan or a partial payment. Includes English and Hinglish versions.</p>
+    <p>Adapt six English and Hinglish drafts, from a first overdue notice to a follow-up after a partial payment.</p>
     <a className="text-action" href={pages.reminders.path}>Read payment reminders <Arrow /></a>
+    <h2>Choose a collections workflow</h2>
+    <dl className="cases">
+      <div><dt><a href={pages.tally.path}>Follow up from a TallyPrime export</a></dt><dd>Match open bills to receipts and build a call list without counting a payment twice.</dd></div>
+      <div><dt><a href={pages.automation.path}>Plan automated payment reminders</a></dt><dd>Set a schedule and decide which buyer replies should stop a reminder.</dd></div>
+      <div><dt><a href={pages.collections.path}>Compare B2B payment collection software</a></dt><dd>Run five vendor tests and estimate the cost of changing tools.</dd></div>
+    </dl>
     <h2>Practise with a fictional invoice</h2>
     <p>Choose a buyer reply and see when to wait, check or call. No upload or sign-in required.</p>
     <a className="text-action" href="/product/">Explore the Twerz workflow <Arrow /></a>

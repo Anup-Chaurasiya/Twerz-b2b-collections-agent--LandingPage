@@ -29,7 +29,8 @@ async function checkInformation(browser, width, height) {
   const page = await browser.newPage({ viewport: { width, height }, javaScriptEnabled: false })
   page.setDefaultTimeout(5000)
   const guides = ['payment-reminder-messages/', 'outstanding-invoice-tracker/']
-  for (const path of ['product/', 'pricing/', 'resources/', 'about/', 'privacy/', 'terms/', 'contact/', ...guides]) {
+  const workflows = ['b2b-payment-collection-software-india/', 'automated-payment-reminders-manufacturers/', 'tally-payment-follow-up-software/']
+  for (const path of ['product/', 'pricing/', 'resources/', 'about/', 'privacy/', 'terms/', 'contact/', ...workflows, ...guides]) {
     const response = await page.goto(url + path.slice(0, -1))
     assert.equal(response.status(), 200)
     assert.equal(page.url(), url + path)
@@ -53,6 +54,13 @@ async function checkInformation(browser, width, height) {
       assert.deepEqual(await page.locator('main a[href^="mailto:"]').evaluateAll(
         links => links.map(link => [link.getAttribute('href'), link.textContent])),
       [['mailto:help@factory.test', 'help@factory.test'], ['mailto:remove@factory.test', 'remove@factory.test']])
+    }
+    if (path === 'resources/') {
+      for (const slug of [...workflows, ...guides]) assert.ok(await page.isVisible('main a[href="/' + slug + '"]'))
+    }
+    if (workflows.includes(path)) {
+      assert.ok(await page.isVisible('aside a[href="/#pilot"]'))
+      assert.ok(await page.isVisible('aside a[href="/#demo"]'))
     }
     if (guides.includes(path)) {
       const related = guides.find(other => other !== path)
@@ -282,7 +290,7 @@ try {
     await mobile.keyboard.press('Escape')
     assert.ok(await mobile.isHidden('#menu'))
   }
-  assert.equal(await mobile.locator('article textarea').count(), 8)
+  assert.equal(await mobile.locator('article textarea').count(), 12)
   await mobile.locator('article summary').first().tap()
   await mobile.locator('article textarea').first().fill('Test draft')
   await mobile.locator('article button').first().tap()

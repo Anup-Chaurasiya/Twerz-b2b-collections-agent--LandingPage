@@ -43,6 +43,14 @@
 }
 .guide th:first-child { width: 15%; }
 .guide th:last-child { width: 45%; }
+.guide .workflow th:first-child { width: 24%; }
+.guide .workflow th:last-child { width: 36%; }
+.guide article :is(p, li, dd, dt) a, .guide .cases dt a {
+  color: var(--emerald); text-decoration: underline; text-underline-offset: .18em;
+}
+.guide article :is(code, h1, h2, a) { overflow-wrap: anywhere; }
+.guide article :is(ol, ul) { padding-inline-start: 1.3em; }
+.guide article li + li { margin-top: .75em; }
 .guide thead { color: var(--ink); background: #edeee4; }
 .guide aside {
   border-top: 1px solid var(--rule);

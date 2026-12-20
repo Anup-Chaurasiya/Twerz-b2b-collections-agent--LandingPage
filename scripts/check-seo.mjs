@@ -32,8 +32,10 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
   const files = new Map(result.output.map(f => [f.fileName, f.source ?? f.code]))
   const pages = [...files.keys()].filter(name => name.endsWith('index.html'))
   assert.deepEqual(pages.sort(), [
-    'about/index.html', 'contact/index.html', 'index.html', 'outstanding-invoice-tracker/index.html',
-    'payment-reminder-messages/index.html', 'pricing/index.html', 'privacy/index.html', 'product/index.html', 'resources/index.html', 'terms/index.html',
+    'about/index.html', 'automated-payment-reminders-manufacturers/index.html', 'b2b-payment-collection-software-india/index.html',
+    'contact/index.html', 'index.html', 'outstanding-invoice-tracker/index.html',
+    'payment-reminder-messages/index.html', 'pricing/index.html', 'privacy/index.html', 'product/index.html', 'resources/index.html',
+    'tally-payment-follow-up-software/index.html', 'terms/index.html',
   ])
   const robots = files.get('robots.txt')
   const sitemap = files.get('sitemap.xml')
@@ -70,7 +72,8 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
     assert.match(html, /alt="Twerz — AI-Powered Receivables"/)
     assert.doesNotMatch(html, /vasooliguard|shield\.svg|VG-1024/i)
     assert.equal(page.url, live ? canonical : pathname)
-    const guide = ['/payment-reminder-messages/', '/outstanding-invoice-tracker/'].includes(pathname)
+    const guide = ['/payment-reminder-messages/', '/outstanding-invoice-tracker/', '/tally-payment-follow-up-software/',
+      '/automated-payment-reminders-manufacturers/', '/b2b-payment-collection-software-india/'].includes(pathname)
     assert.equal(graph.some(obj => obj['@type'] === 'Article'), guide)
     assert.ok(html.includes('property="og:type" content="' + (guide ? 'article' : 'website') + '"'))
     const header = html.match(/<header\b.*?<\/header>/s)[0]
@@ -104,6 +107,10 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
     }
     for (const [,href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       if (contact && href === contact) continue
+      if (pathname === '/tally-payment-follow-up-software/' && [
+        'https://help.tallysolutions.com/receivables-payables-tracking-methods/',
+        'https://help.tallysolutions.com/tally-prime/data-management/export-data-in-tally/',
+      ].includes(href)) continue
       if (pathname === '/privacy/' && href === 'https://policies.google.com/technologies/partner-sites') continue
       if (href === '/twerz-invoice-tracker.xlsx') {
         assert.equal(readFileSync('public' + href).subarray(0,2).toString(), 'PK')

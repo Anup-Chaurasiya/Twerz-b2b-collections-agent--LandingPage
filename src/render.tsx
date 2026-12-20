@@ -3,7 +3,7 @@ import { Header, Footer } from './Navigation'
 import { App } from './App'
 import { Guide } from './Guide'
 import { Information } from './Information'
-import { pages, type PageKey } from './pages'
+import { pages, type PageKey, type GuideKey } from './pages'
 
 type Settings = { origin: string; contact: string; support: string; deletion: string }
 
@@ -73,9 +73,11 @@ function Metadata({ id, origin }: { id: PageKey; origin: string }) {
   )
 }
 
+function isGuide(id: PageKey): id is GuideKey { return 'heading' in pages[id] }
+
 export function render(id: PageKey, settings: Settings) {
   const page = id === 'home' ? <App contact={settings.contact} />
-    : id === 'reminders' || id === 'tracker' ? <Guide id={id} />
+    : isGuide(id) ? <Guide id={id} />
     : <Information id={id} support={settings.support} deletion={settings.deletion} booking={settings.contact} />
   return {
     head: renderToStaticMarkup(<Metadata id={id} origin={settings.origin} />),

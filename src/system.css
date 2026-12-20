@@ -4,6 +4,18 @@
 @import './guides.css';
 @import './landing.css';
 
+.analytics-choice:not([hidden]) {
+  position: sticky; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center; gap: .5rem 1rem;
+  padding: .75rem 1rem; background: #fff; color: #102b27; border-top: 1px solid #cbd9d6;
+  font: 500 .9rem/1.4 "DM Sans", sans-serif;
+}
+.analytics-choice a, #analytics-settings { text-decoration: underline; cursor: pointer; }
+.analytics-choice button {
+  font: inherit; padding: .55rem .85rem; min-height: 44px; border-radius: .5rem;
+  background: #006653; color: white; cursor: pointer;
+}
+
 @font-face {
   font-family: "DM Sans";
   src: url("/fonts/dm-sans.woff2") format("woff2");

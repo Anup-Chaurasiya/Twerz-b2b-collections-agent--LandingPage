@@ -1,4 +1,5 @@
 import { validate, type Errors, type RequestFields } from './pilot'
+import { track } from './events'
 
 export function enablePilot(form: HTMLFormElement) {
   const fields = form.querySelector('fieldset')!
@@ -68,6 +69,7 @@ export function enablePilot(form: HTMLFormElement) {
         if (showErrors(result.errors)) return
       }
       if (response.status !== 200 || result?.ok !== true) throw new Error()
+      track({ name: 'generate_lead' })
       form.reset()
       form.hidden = true
       document.getElementById('request-title')!.textContent = 'Request received'

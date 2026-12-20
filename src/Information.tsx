@@ -17,8 +17,14 @@ function Privacy({ deletion, booking }: Inboxes & { booking: string }) {
         We may record a confirmed booking, whether you attended and whether you agreed to a pilot.
       </p>
       <p>
-        Cloudflare Web Analytics collects page traffic and performance information separately. When Twerz measurement is enabled, we count page views, sample starts, pricing views, booking link clicks and new requests to see how people use this site.
-        These totals contain no contact details, page addresses or invoice amounts. We don’t use tracking cookies.
+        Cloudflare Web Analytics measures traffic and performance separately. We store your analytics choice in this browser.
+        You can change it at any time using Analytics settings in the footer.
+      </p>
+      <p>
+        If you allow analytics, we load Google Analytics through Google Tag Manager. Google uses cookies to measure visits,
+        traffic sources, page views, demo interactions, downloads, booking clicks and successful enquiry submissions.
+        We don’t send form entries or invoice details to Google Analytics. Advertising features are disabled.
+        Declining leaves the site fully usable. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.
       </p>
       <h2>Who receives your request?</h2>
       <p>

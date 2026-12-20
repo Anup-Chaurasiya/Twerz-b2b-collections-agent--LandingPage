@@ -104,6 +104,7 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
     }
     for (const [,href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       if (contact && href === contact) continue
+      if (pathname === '/privacy/' && href === 'https://policies.google.com/technologies/partner-sites') continue
       if (href === '/twerz-invoice-tracker.xlsx') {
         assert.equal(readFileSync('public' + href).subarray(0,2).toString(), 'PK')
         continue

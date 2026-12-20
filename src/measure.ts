@@ -1,4 +1,10 @@
 import { countedEvents, countEndpoint, track } from './events'
+import { setupAnalytics } from './analytics'
+
+if (import.meta.env.MODE === 'launch' && location.origin === 'https://twerz.com') setupAnalytics()
+for (const link of document.querySelectorAll('a[download]')) {
+  link.addEventListener('click', () => track({ name: 'file_download' }))
+}
 
 if (import.meta.env.MODE === 'launch' && import.meta.env.PUBLIC_MEASURE && !navigator.webdriver) {
   window.twerzEvent ??= async ({ name }) => {

@@ -52,6 +52,7 @@ export function Footer({ home, booking }: { home: boolean; booking: string }) {
         <a href="/contact/#privacy">Deletion help</a>
       </nav>
       <div className="footer-end">
+        <button type="button" id="analytics-settings" hidden>Analytics settings</button>
         {home && <nav aria-label="On this page">
           <a href="#today">Workflow</a>
           <a href="#decisions">Your decisions</a>

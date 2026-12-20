@@ -38,3 +38,8 @@ For launch, use `npm run build:launch`. It fails without the confirmed origin. I
 5. Keep request bodies and contact details out of analytics, logs and URLs. The form uses no tracking.
 
 See [Google Search guidance](https://developers.google.com/search/docs/appearance/ai-features), [sitemap requirements](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Bing Webmaster Tools](https://www.bing.com/webmasters/) and [OpenAI crawlers](https://developers.openai.com/api/docs/bots).
+## Google measurement
+
+The launch build on https://twerz.com loads GTM-N9C3JVJW only after a visitor allows analytics. Its Google Analytics tag sends the page view to G-N6H6GE5302. Do not install a second Google snippet. Keep automatic form detection, user-provided data and advertising off. The separate D1 counters remain disabled. Run `node scripts/check-analytics.mjs` after a launch build to check the published scripts against local pages with collection and form submissions intercepted.
+
+Use campaign labels without personal data, for example `?utm_source=linkedin&utm_medium=organic_social&utm_campaign=invoice_tracker`. A booking_click is an outbound click. A generate_lead is a successful submission and can include repeat enquiries. Use D1 for unique requests and the scheduling service for confirmed appointments.

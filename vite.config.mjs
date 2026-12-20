@@ -20,7 +20,7 @@ function publicInbox(value = '') {
 
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), [
-    'NEXT_PUBLIC_SITE_URL', 'DEMO_CONTACT_URL', 'PUBLIC_SUPPORT_EMAIL', 'PUBLIC_DELETION_EMAIL',
+    'NEXT_PUBLIC_SITE_URL', 'DEMO_CONTACT_URL', 'PUBLIC_MEASURE', 'PUBLIC_SUPPORT_EMAIL', 'PUBLIC_DELETION_EMAIL',
   ])
   const settings = {
     ...publicSettings(env, command === 'build', mode === 'launch'),
@@ -42,6 +42,7 @@ export default defineConfig(({ mode, command }) => {
   }
   let staticPages
   return {
+    define: { 'import.meta.env.PUBLIC_MEASURE': JSON.stringify(env.PUBLIC_MEASURE === 'true') },
     appType: 'mpa',
     build: {
       modulePreload: { polyfill: false },

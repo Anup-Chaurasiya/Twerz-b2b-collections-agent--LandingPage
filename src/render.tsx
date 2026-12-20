@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Header, Footer } from './Navigation'
 import { App } from './App'
 import { Guide } from './Guide'
 import { Information } from './Information'
@@ -22,9 +23,18 @@ function Metadata({ id, origin }: { id: PageKey; origin: string }) {
     isPartOf: { '@id': site['@id'] }, image,
   }
   const graph: object[] = [publisher, site, webPage]
+  if (id !== 'home') {
+    const crumbs = [{ name: 'Twerz', item: origin + '/' }]
+    if (guide) crumbs.push({ name: pages.resources.label, item: origin + pages.resources.path })
+    crumbs.push({ name: guide ? page.heading : 'label' in page ? page.label : page.title, item: canonical })
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+    })
+  }
   if (guide) {
     graph.push({
-      '@type': 'Article', headline: page.heading, description: page.description,
+      '@type': 'Article', dateModified: '2026-12-20', headline: page.heading, description: page.description,
       author: { '@id': publisher['@id'] }, publisher: { '@id': publisher['@id'] },
       mainEntityOfPage: { '@id': webPage['@id'] }, image, inLanguage: 'en-IN',
     })
@@ -69,6 +79,6 @@ export function render(id: PageKey, settings: Settings) {
     : <Information id={id} support={settings.support} deletion={settings.deletion} booking={settings.contact} />
   return {
     head: renderToStaticMarkup(<Metadata id={id} origin={settings.origin} />),
-    body: renderToStaticMarkup(page),
+    body: renderToStaticMarkup(<><Header id={id} />{page}<Footer home={id === 'home'} booking={settings.contact} /></>),
   }
 }

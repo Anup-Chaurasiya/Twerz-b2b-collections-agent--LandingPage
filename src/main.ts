@@ -92,9 +92,13 @@ function enableDemo(root: HTMLElement) {
   reset.onclick = () => update({ type: 'reset' })
   find('#back').onclick = () => showDemo('back')
   // The pilot link uses normal anchor navigation. Keep any work already done on the sample.
-  document.querySelector<HTMLAnchorElement>('#pilot a[href="#demo"]')?.addEventListener('click', event => {
+  document.querySelectorAll('a[href="#demo"], a[href="/#demo"]').forEach(link => link.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || root.contains(link)) return
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     if (panel.hidden) showDemo('trace')
+  }))
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#demo' && panel.hidden) showDemo('direct')
   })
   if (location.hash === '#demo') showDemo('direct')
 }

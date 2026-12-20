@@ -6,6 +6,17 @@
 
 **Run one phase at a time.** Use targeted file reads and tests. Record evidence privately in LAUNCH_STATUS.md. End in five bullets or fewer with changes, local tests, live checks, missing inputs and next action. No secrets or raw lead records in logs, screenshots, chat, Git or public assets. Never mark a live check passed on fixtures. Do not publish, change DNS, purchase services, migrate live records, send email or create a real booking without specific authorisation.
 
+## Marketing update after Phase 16
+
+The ten-page release stays local pending separate publication approval. The only approved live change was the HTTP apex redirect in [the scoped rule](ops/cloudflare/https-redirect.json). The www rule remains separate. Disable only the apex rule to roll back that change. Recheck HTTP and both www schemes with a nested path and query.
+
+- Anup should review private D1 enquiries daily while mail is off. Arrange cover and verify support and privacy round trips before promotion. Reconcile pending jobs before enabling any sends.
+- Set `DEMO_CONTACT_URL` to the public Cal.com event for booking. Clear it to use the early-access fallback. Before promotion, verify the fictional walkthrough description, duration, slots, invitations, cancellation and rescheduling.
+- Keep `PUBLIC_MEASURE=false` on the builder and `MEASURE=false` on the Worker until aggregate counts are approved. Cloudflare Web Analytics runs separately. Check the provider settings, notice and retention on release.
+- Verify the pilot scope, onboarding, data handling and proposed continuation with the founder. With five manufacturers, check whether at least four can explain the fictional sample, receipt confirmation and optional continuation. Record any misunderstanding privately.
+- Run `npm run release:check`, `npm run test:worker`, and `npm run test:operations` before the final `npm run build:launch` for https://twerz.com. Preserve live intake with PAUSED=false and keep mail and measurement disabled. The paused initial-deployment defaults below are historical for this release.
+- After publication approval, verify all ten live pages, workbook, custom HTML 404, API responses and mobile intake. With Search Console access, verify property ownership, submit the ten-page sitemap and inspect each canonical URL. Record indexing evidence separately.
+
 ## 15A • Adapt existing code locally
 
 1. Keep Vite’s generated multi-page HTML, guide URLs, approved responsive UI and domain settings. Use Cloudflare Workers Static Assets for dist and Worker handlers for dynamic requests. Set workers_dev and preview_urls explicitly false for production. Preserve real 404 responses and API status codes. Serve public files directly, without invoking the Worker unnecessarily. Never expose private pages as static assets.
@@ -20,8 +31,8 @@
 ## 15B • Backups, scale and release preparation
 
 - Retain active early-access records for 90 days from original submission and expire associated tasks and customer data. Remove access to expired data on time and run scheduled cleanup. Give each backup a 30-day lifetime from creation. Keep the privacy text accurate about removal from active records versus backup rotation.
-- D1 Free has seven days of point-in-time recovery. Implement daily consistent exports to private encrypted R2 storage using a restricted scheduled job. Keep backup authority separate from the public endpoint. Configure lifecycle expiration and alert on missing, empty or failed exports. Test an isolated restore with mail disabled. Reapply deletions and expiry before use. Never replay old mail. Same-account R2 is separate storage but still shares account risk. Before holding significant data, keep an independently controlled encrypted copy under the same retention policy.
-- Monitor API errors, database rows read and written, storage, Worker CPU, mail backlog, quota use and last good backup. Suggested warning at 70% of each quota or backup age over 26 hours. Index contact, pending jobs and expiry queries. Bound analytics writes and paginate private lists. Drop low-priority analytics first. Never label a failed save successful. Set a verified support email and booking link as independent fallbacks.
+- Use D1 Time Travel within seven days. Verify a live bookmark. Follow the [manual encrypted backup and recovery procedure](ops/cloudflare/README.md#active-recovery-procedure) before schema changes. Check isolated recovery with mail held and reapply deletion and expiry. R2, automated exports, mirror and backup Worker are deferred.
+- Monitor API errors, database rows read and written, storage, Worker CPU, mail backlog, quota use and manual archive deletion deadlines. Review dashboards manually at 70% of each quota. Index contact, pending jobs and expiry queries. Bound analytics writes and paginate private lists. Drop low-priority analytics first. Never label a failed save successful. Set a verified support email and booking link as independent fallbacks.
 - Prepare a private, versioned data export and import test using synthetic data. Include field mappings, UTC timestamps, IDs, consent, suppression and send status. For later PostgreSQL moves, briefly pause writes and job processing, export, import, reconcile counts and pending jobs, switch one writer, then reopen. Have a rollback plan for any post-switch records. Switching the future main application on requires no landing database move.
 - Prepare exact commands and a short operator runbook. Preserve mail DNS records and future subdomains. Document a non-destructive first release, a previous-version rollback and how to retain new leads if a migration fails. Keep production secrets out of Vite public settings. Report optional R2 subscription and paid limits before provisioning.
 
@@ -41,7 +52,7 @@ Run npm run release:check with local fixtures and installed Chrome. Then run npm
 | Mobile, keyboard and search | Check 360, 390 and 1440 px, focus, INR demo maths, guide links, metadata, canonical HTTPS, sitemap, robots and real 404 |
 | Bad release | Previous compatible code can return without losing new leads or replaying mail |
 
-After approval, release before promotion. Use controlled contacts for a real booking, reschedule, cancellation, email, reply, duplicate request and phone callback. Verify scheduling, access controls, backups and analytics. Remove test data from live metrics. Test support@twerz.com and privacy@twerz.com, including replies. Keep personal Gmail private. Confirm the actual public host is indexable, submit the sitemap in Google Search Console and inspect the home page and both guides. Preserve URLs when changing hosts. Report GO only for proven paths. If something fails, hide or roll back the affected path and keep marketing paused until fixed.
+After approval, release before promotion. Use controlled contacts for a real booking, reschedule, cancellation, email, reply, duplicate request and phone callback. Verify maintenance scheduling, access controls and D1 recovery. Verify analytics only when separately enabled. Remove test data from live metrics. Test support@twerz.com and privacy@twerz.com, including replies. Keep personal Gmail private. Confirm the actual public host is indexable, submit the sitemap in Google Search Console and inspect the home page and both guides. Preserve URLs when changing hosts. Report GO only for proven paths. If something fails, hide or roll back the affected path and keep marketing paused until fixed.
 
 ## Reference links
 

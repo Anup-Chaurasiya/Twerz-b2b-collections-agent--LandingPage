@@ -4,7 +4,9 @@
 
 [LANDING_RELEASE.md](LANDING_RELEASE.md) governs release. The Node and SQLite instructions below this section apply only to the older local tools. Never run two production writers or mail processors.
 
-Run `npm run test:worker` for disposable synthetic checks. For manual testing with fictional details, run `npm run build`, `npx wrangler d1 migrations apply DB --local` and `npx wrangler dev --local`. The local database stays under ignored `.wrangler/`. The all-zero database ID is a placeholder. No public routes are configured.
+Run `npm run test:worker` for disposable synthetic checks. For manual testing with fictional details, run `npm run build`, `npx wrangler d1 migrations apply DB --local` and `npx wrangler dev --local --var PAUSED:false`. The local database stays under ignored `.wrangler/`. The configuration references production D1 and the apex domain. Keep tests local.
+
+Use [D1 Time Travel and manual encrypted archives](ops/cloudflare/README.md#active-recovery-procedure) for production. The legacy SQLite backup command does not cover D1.
 
 Use `npm run pilot:d1 -- <command>` in a private terminal. Do not capture or redirect output. Commands default to local D1. The optional leading `--remote` requires the configured database ID and founder-only Cloudflare account ID and token in `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Keep those outside Worker and Vite settings. No web admin exists.
 
@@ -13,7 +15,7 @@ Use `npm run pilot:d1 -- <command>` in a private terminal. Do not capture or red
 - `status <lead-id> do-not-contact` stops follow-up. Use `delete <lead-id> verified-owner` only after verifying control of the original contact and matching the ID. Deletion cascades to jobs. Removal and suppression markers use the stable lead ID.
 - `resolve <job-id>` closes a callback or review. Use `retry-verified-unsent <job-id>` only after checking provider logs. Imported jobs default to dispatch disabled. Preserve IDs and UTC dates, omit submission nonces and leave dispatch at zero on imports.
 
-Mail and aggregate counting default off. The scheduler processes up to ten eligible jobs every five minutes when enabled. Keep `MAIL_ENABLED` false during local development. Before enabling it, verify the queue and private Worker settings `RESEND_API_KEY`, `MAIL_FROM`, `FOUNDER_EMAIL` and `REPLY_TO`. Keep `MEASURE` false until authorised. Cloudflare Web Analytics is unconfigured. Continue using the approved Cal.com event in `DEMO_CONTACT_URL`.
+Mail and aggregate counting default off. Match the build setting `PUBLIC_MEASURE` to the Worker flag `MEASURE`. The scheduler processes up to ten eligible jobs every five minutes when enabled. Keep `MAIL_ENABLED` false during local development. Before enabling it, verify the queue and private Worker settings `RESEND_API_KEY`, `MAIL_FROM`, `FOUNDER_EMAIL` and `REPLY_TO`. Keep `MEASURE` false until authorised. Cloudflare Web Analytics is unconfigured. Continue using the approved Cal.com event in `DEMO_CONTACT_URL`.
 
 ## Local preview
 

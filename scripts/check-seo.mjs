@@ -16,6 +16,7 @@ for (const contact of ['bad url', 'javascript:alert(1)', 'http://booking.test/de
   assert.throws(() => publicSettings({ DEMO_CONTACT_URL: contact }, true, false))
 }
 assert.equal(publicSettings({ NEXT_PUBLIC_SITE_URL: testSite }, true, false).origin, '')
+assert.equal(publicSettings({ DEMO_CONTACT_URL: testContact }, true, false).contact, testContact)
 for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [true, testContact]]) {
   // Even a preview inheriting a site setting must stay out of search results.
   env.NEXT_PUBLIC_SITE_URL = testSite
@@ -31,8 +32,8 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
   const files = new Map(result.output.map(f => [f.fileName, f.source ?? f.code]))
   const pages = [...files.keys()].filter(name => name.endsWith('index.html'))
   assert.deepEqual(pages.sort(), [
-    'contact/index.html', 'index.html', 'outstanding-invoice-tracker/index.html',
-    'payment-reminder-messages/index.html', 'privacy/index.html', 'terms/index.html',
+    'about/index.html', 'contact/index.html', 'index.html', 'outstanding-invoice-tracker/index.html',
+    'payment-reminder-messages/index.html', 'pricing/index.html', 'privacy/index.html', 'product/index.html', 'resources/index.html', 'terms/index.html',
   ])
   const robots = files.get('robots.txt')
   const sitemap = files.get('sitemap.xml')
@@ -72,6 +73,9 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
     const guide = ['/payment-reminder-messages/', '/outstanding-invoice-tracker/'].includes(pathname)
     assert.equal(graph.some(obj => obj['@type'] === 'Article'), guide)
     assert.ok(html.includes('property="og:type" content="' + (guide ? 'article' : 'website') + '"'))
+    const header = html.match(/<header\b.*?<\/header>/s)[0]
+    assert.ok(header.includes('href="/#pilot">Request early access</a>'))
+    assert.ok(!header.includes('data-booking'))
     const footer = html.match(/<footer\b.*?<\/footer>/s)[0]
     for (const path of ['/privacy/', '/terms/', '/contact/']) assert.ok(footer.includes('href="' + path + '"'))
     const mailLinks = [...html.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1])
@@ -80,7 +84,10 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
       : pathname === '/privacy/' ? [privacy] : []
     if (pathname === '/privacy/') {
       assert.match(html, /90 days from your original submission/)
-      assert.match(html, /30 days from the creation of each backup/)
+      assert.match(html, /D1 Time Travel .*past seven days/)
+      assert.match(html, /encrypted backups manually/)
+      assert.match(html, /delete each manual backup within 30 days of creation/)
+      assert.doesNotMatch(html, /\bR2\b|automatic daily backups/i)
       assert.ok(html.includes('Resend'))
     }
     assert.deepEqual(mailLinks, expectedMail.filter(Boolean))
@@ -97,6 +104,10 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
     }
     for (const [,href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       if (contact && href === contact) continue
+      if (href === '/twerz-invoice-tracker.xlsx') {
+        assert.equal(readFileSync('public' + href).subarray(0,2).toString(), 'PK')
+        continue
+      }
       if (href.startsWith('mailto:')) continue
       const url = new URL(href, testSite + pathname)
       assert.equal(url.origin, testSite)
@@ -107,7 +118,7 @@ for (const [live, contact] of [[false, ''], [false, testContact], [true, ''], [t
   }
   assert.equal(titles.size, pages.length)
   const home = files.get('index.html')
-  assert.equal(home.split('href="' + testContact + '"').length - 1, contact ? 2 : 0)
+  assert.equal(home.split('href="' + testContact + '"').length - 1, contact ? 3 : 0)
   assert.ok(!home.includes('id="booking"'))
   assert.ok(home.includes('id="pilot-form"'))
   assert.ok(home.includes('class="button primary" href="' + (contact || '#pilot') + '"'))

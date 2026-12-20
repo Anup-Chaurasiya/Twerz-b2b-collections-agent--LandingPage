@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, readdirSync } from 'node:fs'
 import { copyDaily } from './archive-copy.mjs'
+import { manualBackup } from './manual-d1.mjs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { build } from 'esbuild'
@@ -74,6 +75,9 @@ try {
   const id = name => sql("SELECT id FROM follow_up WHERE contact=?",name+'@example.test').first('id')
   await cli('status',await id('keep'),'booked','provider-confirmed')
   await store.count('booking_click')
+  const manual = await manualBackup(root, env.BACKUP_KEY, async query => (await sql(query).all()).results)
+  assert.equal(Date.parse(manual.deleteBy), manual.created + 30 * day)
+  assert.ok(readdirSync(root).includes('landing-' + manual.created + '.bin'))
   assert.ok((await check({...env,BACKUP_KEY:''},mock)).includes('export-failed'))
   const scheduled = await source.getWorker()
   report = null

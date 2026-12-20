@@ -47,19 +47,26 @@ try {
   dev = new Miniflare(convertV4MiniflareOptions({
     modules:true, script:bundle.outputFiles[0].text, cf:false,
     compatibilityDate:config.compatibility_date, compatibilityFlags:config.compatibility_flags,
-    bindings:{...config.vars, MEASURE:'true', MAIL_ENABLED:'false'},
+    bindings:{...config.vars, PAUSED:'false', MEASURE:'true', MAIL_ENABLED:'false'},
     ratelimits:{[name]:limit},
     assets:{directory,run_worker_first,assetConfig,routerConfig:{has_user_worker:true}},
     resourcePersistencePath:join(path,'v3'),
     d1Databases:{DB:config.d1_databases[0].database_id},
   }))
   const request = (route, options) => dev.dispatchFetch(origin + route, options)
-  for (const url of ['/', '/payment-reminder-messages/', '/outstanding-invoice-tracker/', '/privacy/', '/contact/', '/terms/', '/robots.txt']) {
+  for (const url of ['/', '/product/', '/pricing/', '/about/', '/resources/', '/twerz-invoice-tracker.xlsx', '/payment-reminder-messages/', '/outstanding-invoice-tracker/', '/privacy/', '/contact/', '/terms/', '/robots.txt']) {
     assert.equal((await request(url)).status, 200, url)
   }
   for (const url of ['/missing', '/admin', '/admin/', '/api/private', '/.env', '/LAUNCH_STATUS.md']) {
     assert.equal((await request(url)).status, 404, url)
   }
+  const htmlRequest = { headers: { Accept: 'text/html' } }
+  const missing = await request('/missing-page', htmlRequest)
+  assert.equal(missing.status, 404)
+  assert.match(await missing.text(), /Page not found/)
+  const apiMiss = await request('/api/unknown', htmlRequest)
+  assert.equal(apiMiss.status, 404)
+  assert.match(apiMiss.headers.get('content-type'), /json/)
   assert.equal((await request(endpoint)).status, 405)
   const alternate = await dev.dispatchFetch('https://other.example/api/early-access', post(fixture))
   assert.equal(alternate.status,404)
@@ -68,13 +75,15 @@ try {
   assert.equal((await request(endpoint, post({}))).status, 422)
   assert.equal((await request(endpoint, post('x'.repeat(5000)))).status, 413)
   const send = data => request(endpoint, post(data))
-  const responses = await Promise.all(Array.from({length: 8}, () => send(fixture)))
-  responses.push(await send({...fixture, contact:'synthetic@example.org'}))
-  for (const response of responses) {
+  // Consume each Miniflare stream immediately, even while the other retries are pending.
+  const expectSaved = async data => {
+    const response = await send(data)
     assert.equal(response.status, 200)
     assert.equal(response.headers.get('cache-control'), 'no-store')
     assert.deepEqual(await response.json(), {ok:true})
   }
+  await Promise.all(Array.from({length: 8}, () => expectSaved(fixture)))
+  await expectSaved({...fixture, contact:'synthetic@example.org'})
   assert.equal((await send({...fixture, contact:'9876543210'})).status, 200)
   assert.equal((await send({...fixture, contact:'+91 98765 43210'})).status, 200)
   let limited = false

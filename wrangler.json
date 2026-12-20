@@ -6,6 +6,8 @@
   "compatibility_flags": ["fetch_redirect_error"],
   "workers_dev": false,
   "preview_urls": false,
+  "keep_vars": true,
+  "routes": [{ "pattern": "twerz.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
@@ -15,7 +17,7 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "twerz-landing",
-    "database_id": "00000000-0000-0000-0000-000000000000"
+    "database_id": "fa187408-71a8-421f-bd74-dee7ca272023"
   }],
   "ratelimits": [{
     "name": "LIMITER",
@@ -24,7 +26,7 @@
   }],
   "vars": {
     "SITE_ORIGIN": "https://twerz.com",
-    "PAUSED": "false",
+    "PAUSED": "true",
     "MAIL_ENABLED": "false",
     "MEASURE": "false"
   },

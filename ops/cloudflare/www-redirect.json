@@ -1,0 +1,15 @@
+{
+  "description": "Redirect www.twerz.com to the apex",
+  "expression": "(http.host eq \"www.twerz.com\")",
+  "action": "redirect",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 301,
+      "target_url": {
+        "expression": "concat(\"https://twerz.com\", http.request.uri.path)"
+      },
+      "preserve_query_string": true
+    }
+  },
+  "enabled": true
+}

@@ -1,33 +1,62 @@
-import { Brand } from './Brand'
 import { Arrow, Play } from './Icons'
 import { pages } from './pages'
 import { Challan, PromiseNote, Receipt, Trail } from './PaperTrail'
 import { PilotForm } from './PilotForm'
 
+const upcoming = [
+  ['Automatic payment reminders', 'M18 9a6 6 0 0 0-12 0c0 5-2 6-2 8h16c0-2-2-3-2-8ZM10 20a2.5 2.5 0 0 0 4 0M3 4l-1 3M21 4l1 3'],
+  ['AI-powered customer reply tracking', 'M12 4H5a2 2 0 0 0-2 2v15l5-4h10a2 2 0 0 0 2-2v-3M7 9h5M7 13h8M18 2l1.2 3.8L23 7l-3.8 1.2L18 12l-1.2-3.8L13 7l3.8-1.2Z'],
+  ['Tally integration', 'M3 7h18l-4-4m4 14H3l4 4M6 13v-2m6 2V9m6 4v-3'],
+  ['Smart bank reconciliation', 'M2 8l10-6 10 6H2ZM5 11v6m5-6v6m5-6v2m4-2v1M2 20h9m3-2 3 3 5-6'],
+  ['Customer payment portals', 'M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 9h20M6 15h4m5 0h3'],
+]
+
+export function ComingSoon() {
+  return (
+    <section className="upcoming" aria-labelledby="upcoming-title">
+      <div className="container">
+        <h2 id="upcoming-title">Coming soon</h2>
+        <ul>
+          {upcoming.map(([label, path]) => (
+            <li key={label}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d={path} />
+              </svg>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 export function FollowUp() {
   return (
     <section id="today" className="follow-up section" aria-labelledby="today-title">
       <div className="container">
-        <p className="eyebrow">Sample invoice · TW-1024</p>
-        <h2 id="today-title">What should I do <em>today?</em></h2>
-        <p className="body-copy">The flanges left your shop weeks ago. Before you ask for ₹2,40,000 again, check what’s holding up payment.</p>
+        <p className="eyebrow">A morning in accounts</p>
+        <h2 id="today-title">Which bill needs <em>a call today?</em></h2>
+        <p className="body-copy">Three buyers missed a payment date. Only one needs a reminder right away.</p>
         <ol className="sequence">
           <li>
             <div className="drawing"><Challan /><Trail /></div>
-            <h3>Find the signed challan</h3>
-            <p>If the buyer needs proof of delivery, match DC-118 to the invoice. Offer a signed copy before asking for payment.</p>
+            <h3>Dispatch checks proof</h3>
+            <p>The buyer needs proof of delivery. Send signed challan DC-118 and wait for their accounts team to accept it.</p>
           </li>
           <li>
             <div className="drawing"><PromiseNote /><Trail /></div>
-            <h3>Check Friday’s promise</h3>
-            <p>The buyer promised ₹1&nbsp;lakh by 12&nbsp;June. Check your bank for that amount. If you can’t trace it, ask for the transfer reference.</p>
+            <h3>Accounts checks the bank</h3>
+            <p>The buyer says Friday’s ₹1 lakh is on its way. Pause the reminder while you check the transfer reference.</p>
           </li>
           <li>
             <div className="drawing"><Receipt /></div>
-            <h3>Call about the balance</h3>
-            <p>If you confirm the ₹1,00,000 receipt, thank the buyer. Ask when they can pay the remaining ₹1,40,000.</p>
+            <h3>Call about the shortfall</h3>
+            <p>A buyer promised ₹50,000 on an ₹80,000 bill. You matched ₹30,000 to that promise. Ask when the other ₹20,000 will arrive.</p>
           </li>
         </ol>
+        <a className="text-action" href="/product/">See how it works <Arrow /></a>
       </div>
     </section>
   )
@@ -39,19 +68,20 @@ export function OwnerDecisions() {
       <div className="container columns">
         <div>
           <h2 id="decisions-title">What stays in <em>my hands?</em></h2>
-          <p className="body-copy">You confirm each receipt and decide whether to call, write or wait.</p>
+          <p className="body-copy">You or your accounts team check the bank. Only after you confirm the ₹1,00,000 receipt does TW-1024 fall from ₹2,40,000 to ₹1,40,000.</p>
           <p className="body-copy"><strong>Today’s demo</strong> uses a fictional invoice and fixed replies. It has no live AI or bank connection and sends no messages.</p>
           <p className="body-copy"><strong>In the planned pilot,</strong> you could start with an export of outstanding bills from Tally or Excel. Based on a buyer’s reply, AI could suggest which payment to check first.</p>
+          <p className="body-copy"><a href="/privacy/#data-handling">How we handle data</a> · <a href={pages.tracker.path}>Use the Excel tracker</a></p>
         </div>
         <div className="decision-example">
-          <p className="eyebrow">Pilot example · TW-1024</p>
+          <p className="eyebrow">Scripted example · TW-1024</p>
           <blockquote>
             <span lang="hi-Latn">“₹1 lakh transfer kar diya”</span>
             I’ve transferred ₹1 lakh.
           </blockquote>
           <dl>
             <div>
-              <dt>AI suggestion</dt>
+              <dt>Suggested check</dt>
               <dd>Pause the reminder. Look for a matching ₹1,00,000 credit.</dd>
             </div>
             <div>
@@ -80,6 +110,7 @@ export function Pricing() {
         <p className="body-copy">We’ll invite selected businesses to a guided pilot. Your {pilotDuration} start at onboarding.</p>
         <p className="body-copy">If you choose to continue, the proposed price is <strong>{proposedPrice}</strong>. No card required. No automatic charges.</p>
         <a className="button primary" href="#pilot">Request early access <Arrow /></a>
+        <p><a className="text-action" href="/pricing/">Compare pilot and monthly pricing <Arrow /></a></p>
       </div>
     </section>
   )
@@ -143,26 +174,5 @@ export function Pilot({ contact }: { contact: string }) {
         </div>
       </div>
     </section>
-  )
-}
-
-export function Footer({ home = false }: { home?: boolean }) {
-  return (
-    <footer className="site-footer container">
-      <Brand href={home ? '#top' : '/'} />
-      {home && <nav aria-label="On this page">
-        <a href="#today">How it works</a>
-        <a href="#decisions">Your decisions</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#pilot">Early access</a>
-      </nav>}
-      <a className="text-action" href="#top">Back to top <Arrow /></a>
-      <nav className="site-links" aria-label="Site information">
-        {[pages.privacy, pages.terms, pages.contact].map(page =>
-          <a key={page.path} href={page.path}>{page.label}</a>
-        )}
-      </nav>
-    </footer>
   )
 }

@@ -25,6 +25,7 @@
     "release:check": "npm run test:demo && npm run test:pilot && npm run test:seo && npm run build && node scripts/check-demo.mjs && node scripts/check-landing.mjs && node scripts/check-pilot.mjs",
     "preview": "vite preview",
     "pilot:d1": "node scripts/pilot-d1.mjs",
+    "pilot:backup:d1": "node scripts/manual-d1.mjs",
     "test:worker": "npm run build && node scripts/worker.test.mjs",
     "test:operations": "node scripts/operations.test.mjs",
     "pilot:recover": "node scripts/restore-d1.mjs",

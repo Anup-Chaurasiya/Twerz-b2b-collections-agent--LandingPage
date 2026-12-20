@@ -43,6 +43,8 @@ async function inspect(browser, width, height) {
   await page.goto(url)
   await page.evaluate(() => document.fonts.ready)
   await page.locator('.papers').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+  assert.equal((await text('#headline')).replace(/\s+/g, ' '), 'They said Friday. It’s Monday.')
+  assert.equal(await page.locator('.upcoming li').count(), 5)
   await hit('.secondary')
   assert.equal(await text('.invoice-row[data-reply]:visible dd'), '₹1,00,000')
   assert.match(await text('.note:visible'), /We’ll send ₹1 lakh by Friday/)
@@ -145,7 +147,7 @@ async function entryPoints(browser) {
   })
   assert.equal(await page.innerText('#received'), '₹1,00,000')
   await page.click('#reset')
-  await page.click('.masthead .status')
+  await page.click('#pricing a[href="#pilot"]')
   assert.deepEqual(await page.evaluate(() => window.events.filter(e => e.name !== 'pricing_view')), [
     { name: 'page_view' },
     { name: 'demo_started' },

@@ -6,8 +6,32 @@ const siteImage = {
 export const pages = {
   home: {
     path: '/',
-    title: 'B2B Payment Recovery for Indian Manufacturers | Twerz',
+    title: 'B2B Payment Follow-up for Indian Manufacturers | Twerz',
     description: 'Track overdue invoices and buyer payment promises with Twerz. Try a ₹2,40,000 sample invoice and see what to check before you follow up.',
+    ...siteImage,
+  },
+  product: {
+    path: '/product/', label: 'Product',
+    title: 'Receivables management for manufacturers | Twerz',
+    description: 'Work through a missed promise, a missing challan and a claimed payment. See how the Twerz sample differs from the proposed guided pilot.',
+    ...siteImage,
+  },
+  pricing: {
+    path: '/pricing/', label: 'Pricing',
+    title: 'Twerz pricing | Guided pilot and proposed monthly fee',
+    description: 'Selected manufacturers can try a guided pilot for ₹0 for 30 days from onboarding. Compare the proposed ₹1,499 monthly fee and decide whether to continue.',
+    ...siteImage,
+  },
+  about: {
+    path: '/about/', label: 'About',
+    title: 'About Twerz and its founder Anup',
+    description: 'Why Anup is building Twerz for Indian manufacturers selling on credit, what you can try now and how to discuss a payment delay privately.',
+    ...siteImage,
+  },
+  resources: {
+    path: '/resources/', label: 'Resources',
+    title: 'Invoice follow-up templates and Excel tracker | Twerz',
+    description: 'Choose a payment reminder in English or Hinglish, download an Excel tracker or practise checking a partial payment with a fictional invoice.',
     ...siteImage,
   },
   reminders: {

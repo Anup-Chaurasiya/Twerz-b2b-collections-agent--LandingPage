@@ -1,20 +1,7 @@
-import { Brand } from './Brand'
 import { SampleInvoice } from './SampleInvoice'
 import { RecoveryPanel } from './RecoveryPanel'
 import { Arrow, Play } from './Icons'
-import { FollowUp, OwnerDecisions, Pricing, Questions, Pilot, Footer } from './LandingSections'
-
-export function Header() {
-  return (
-    <header className="masthead container" id="top">
-      <Brand href="/" />
-      <nav aria-label="Main">
-        <a href="/#pricing">Pricing</a>
-        <a className="status" href="/#pilot">Early access</a>
-      </nav>
-    </header>
-  )
-}
+import { ComingSoon, FollowUp, OwnerDecisions, Pricing, Questions, Pilot } from './LandingSections'
 
 function Booking({ contact }: { contact: string }) {
   return (
@@ -26,36 +13,32 @@ function Booking({ contact }: { contact: string }) {
 
 export function App({ contact }: { contact: string }) {
   return (
-    <>
-      <Header />
-      <main>
-        <div className="hero">
-          <div className="hero-layout container" id="demo">
-            <section className="intro" aria-labelledby="headline">
-              <p className="eyebrow">For Indian manufacturers selling on credit</p>
-              <h1 id="headline">They said Friday.<br /><em>It’s Monday.</em></h1>
-              <p className="body-copy">
-                Twerz helps you track overdue invoices, check buyer promises
-                and decide who to call next.
-              </p>
-              <div className="actions">
-                <Booking contact={contact} />
-                <a className="button secondary" href="#demo">
-                  <Play /> Try the demo
-                </a>
-              </div>
-            </section>
-            <RecoveryPanel />
-            <SampleInvoice />
-          </div>
+    <main>
+      <div className="hero">
+        <div className="hero-layout container" id="demo">
+          <section className="intro" aria-labelledby="headline">
+            <p className="eyebrow">For Indian manufacturers selling on credit</p>
+            <h1 id="headline">They said Friday.<br /><em>It’s Monday.</em></h1>
+            <p className="body-copy">
+              Twerz helps you keep track of who owes you money, which payments are overdue, who needs a reminder and what customers have promised to pay. Everything stays organized, so you can spend less time following up and more time running your business.
+            </p>
+            <div className="actions">
+              <Booking contact={contact} />
+              <a className="button secondary" href="#demo">
+                <Play /> Try the demo
+              </a>
+            </div>
+          </section>
+          <RecoveryPanel />
+          <SampleInvoice />
         </div>
-        <FollowUp />
-        <OwnerDecisions />
-        <Pricing />
-        <Questions />
-        <Pilot contact={contact} />
-      </main>
-      <Footer home />
-    </>
+      </div>
+      <ComingSoon />
+      <FollowUp />
+      <OwnerDecisions />
+      <Pricing />
+      <Questions />
+      <Pilot contact={contact} />
+    </main>
   )
 }

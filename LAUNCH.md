@@ -1,6 +1,6 @@
 # Twerz release checklist
 
-**Public launch on hold.** [LANDING_RELEASE.md](LANDING_RELEASE.md) supersedes the hosting, VPS and staging instructions below. Use Cloudflare Workers, Static Assets and D1 with local testing only.
+**Production updates** follow [Cloudflare operations](ops/cloudflare/README.md) to preserve live intake. Verify a D1 Time Travel bookmark and rehearse manual encrypted recovery with synthetic data. R2 and the backup Worker are deferred. [LANDING_RELEASE.md](LANDING_RELEASE.md) supersedes the legacy hosting, backup job, VPS and staging instructions below.
 
 ## Before authorizing deployment
 
@@ -18,14 +18,14 @@ Open [the local demo](http://127.0.0.1:4173/#demo). Use fictional details only. 
 
 ## Prepare the approved release
 
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the approved HTTPS origin only on **both** builder and API. Set optional `DEMO_CONTACT_URL` to a public HTTPS page on the builder or leave it empty. Keep tokens out of both URLs. See [.env.example](.env.example).
-- [ ] Run `npm run build:launch`. Check all six `dist/**/index.html` files against the approved hostname, canonical paths, sharing images and indexing settings. Check the six sitemap URLs and the sitemap line in `dist/robots.txt`. Verify both booking links or the fallback, plus the privacy contact. [Page inventory and caching](SEO.md).
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the approved HTTPS origin only on **both** builder and API. Set optional `DEMO_CONTACT_URL` to a public HTTPS page on the builder or leave it empty. Check the event, availability, invite, cancellation and rescheduling. Keep tokens out of both URLs. See [.env.example](.env.example).
+- [ ] Run `npm run build:launch`. Check all ten `dist/**/index.html` files against the approved hostname, canonical paths, sharing images and indexing settings. Check the ten sitemap URLs and the sitemap line in `dist/robots.txt`. Verify all booking links or the fallback, plus the privacy contact. [Page inventory and caching](SEO.md).
 - [ ] Save the matched static output, API source, lockfile and configuration reference privately. Keep the previous working release for rollback. This workspace has no Git history to recover a prior build from.
 
 ## Only after explicit deployment approval
 
 - [ ] Keep public traffic gated. Configure the [private mounts and backup job](PILOT.md#backup-and-restore). Set `NODE_ENV=production`, `PILOT_DATA_DIR`, `PILOT_BACKUP_DIR` and `PILOT_PORT` (default `8787`) in the service environment. From the private project root run `npm run start:api` under supervision. Expose only `dist/` as static files. Proxy exactly `/api/early-access` to `http://127.0.0.1:8787/api/early-access` with the same port, method, Origin and body. Disable caching and body logging. Apply per-client limits and check the shared 20 POSTs/minute proxy limit.
-- [ ] On the approved origin verify HTTPS, all six pages, social images, robots and sitemap. Check for unwanted noindex headers, a real 404 for unknown paths and HTTP 405 for GET on the API. On a phone try the paid claim (₹2,40,000), confirm twice (₹1,40,000), reset and review DC-118.
+- [ ] On the approved origin verify HTTPS, all ten pages, social images, robots and sitemap. Check for unwanted noindex headers, a real 404 for unknown paths and HTTP 405 for GET on the API. On a phone try the paid claim (₹2,40,000), confirm twice (₹1,40,000), reset and review DC-118.
 - [ ] Keep analytics off. Submit one synthetic request through the deployed form using `Launch`, `VG Smoke Test`, `vg-smoke@example.test`. Repeat it. Restart the service and verify one matching row with `npm run pilot:requests` in a private, unrecorded terminal with the same mount. Test backup and recovery. Exclude the fixture from counts and outreach using the [cleanup steps](PILOT.md#controlled-launch-record). Share publicly only after these checks pass.
 
 ## Rollback

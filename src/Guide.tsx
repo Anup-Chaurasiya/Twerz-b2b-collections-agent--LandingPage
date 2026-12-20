@@ -1,5 +1,3 @@
-import { Header } from './App'
-import { Footer } from './LandingSections'
 import { Arrow } from './Icons'
 import { pages, type GuideKey } from './pages'
 
@@ -39,12 +37,14 @@ function Reminders() {
         TW-1024. Could you confirm whether your accounts team can now process the invoice?
       </blockquote>
 
+      <p lang="hi-Latn">TW-1024 ka signed challan DC-118 saath bheja hai. Kya ab payment process ho sakti hai?</p>
       <h2>4. You’ve confirmed a partial payment</h2>
       <p>Use this version only after the ₹1,00,000 receipt appears in your records.</p>
       <blockquote>
         Thank you for the ₹1,00,000 payment against TW-1024. That leaves ₹1,40,000
         outstanding. What date should we note for the balance?
       </blockquote>
+      <p lang="hi-Latn">₹1 lakh mil gaye, dhanyavaad. TW-1024 ke baaki ₹1,40,000 kab tak mil sakte hain?</p>
       <p>Replace the sample details with the correct figures before you send a message. Twerz doesn’t send these drafts.</p>
     </>
   )
@@ -57,6 +57,11 @@ function Tracker() {
         Keep the buyer’s promise and the amount received in separate columns.
         Subtract only confirmed receipts from the original invoice amount.
       </p>
+      <a className="button primary" download href="/twerz-invoice-tracker.xlsx">Download Excel tracker (.xlsx) <Arrow /></a>
+      <p>The workbook has separate Invoices and Receipts sheets. Start with the Guide tab and set the review date. Use a unique reference for each allocation. Check duplicates, unmatched entries and excess receipts before following up. Keep the file on your own device.</p>
+      <h2>How much of a promise is still due?</h2>
+      <p>On TW-1025, ₹30,000 of an ₹80,000 invoice has been paid towards a ₹50,000 promise. The open balance is ₹50,000. The shortfall is ₹20,000. Only enter amounts against this promise if they belong to it. Leave earlier payments out of that calculation.</p>
+      <h2>Build a simpler sheet by hand</h2>
       <p>
         Here’s a worksheet for a manufacturer selling on credit. It uses a fictional invoice
         for machined flanges and a fixed review date of 15 June 2026. Enter the headings in
@@ -111,21 +116,17 @@ function Tracker() {
 export function Guide({ id }: { id: GuideKey }) {
   const related = id === 'reminders' ? pages.tracker : pages.reminders
   return (
-    <>
-      <Header />
-      <main className="guide container">
-        <nav aria-label="Breadcrumb"><a href="/">Twerz</a> / Payment follow-up guides</nav>
-        <article>
-          <h1>{pages[id].heading}</h1>
-          <p className="byline">By Twerz</p>
-          {id === 'reminders' ? <Reminders /> : <Tracker />}
-        </article>
-        <aside aria-label="Related resources">
-          <a className="button primary" href="/#demo">Try the invoice demo <Arrow /></a>
-          <a className="text-action" href={related.path}>{related.heading} <Arrow /></a>
-        </aside>
-      </main>
-      <Footer />
-    </>
+    <main className="guide container">
+      <nav aria-label="Breadcrumb"><a href="/">Twerz</a> / <a href="/resources/">Resources</a> / {id === 'tracker' ? 'Excel tracker' : 'Reminders'}</nav>
+      <article>
+        <h1>{pages[id].heading}</h1>
+        <p className="byline">By Twerz · Updated 20 December 2026</p>
+        {id === 'reminders' ? <Reminders /> : <Tracker />}
+      </article>
+      <aside aria-label="Related resources">
+        <a className="button primary" href="/#demo">Try the invoice demo <Arrow /></a>
+        <a className="text-action" href={related.path}>{related.heading} <Arrow /></a>
+      </aside>
+    </main>
   )
 }

@@ -14,6 +14,7 @@ let server, url
 const errors = []
 
 async function serve(contact) {
+  process.env.PUBLIC_MEASURE = 'true'
   process.env.DEMO_CONTACT_URL = contact
   process.env.PUBLIC_SUPPORT_EMAIL = contact ? 'help@factory.test' : ''
   process.env.PUBLIC_DELETION_EMAIL = contact ? 'remove@factory.test' : ''
@@ -28,16 +29,16 @@ async function checkInformation(browser, width, height) {
   const page = await browser.newPage({ viewport: { width, height }, javaScriptEnabled: false })
   page.setDefaultTimeout(5000)
   const guides = ['payment-reminder-messages/', 'outstanding-invoice-tracker/']
-  for (const path of ['privacy/', 'terms/', 'contact/', ...guides]) {
+  for (const path of ['product/', 'pricing/', 'resources/', 'about/', 'privacy/', 'terms/', 'contact/', ...guides]) {
     const response = await page.goto(url + path.slice(0, -1))
     assert.equal(response.status(), 200)
     assert.equal(page.url(), url + path)
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.getByRole('main').count(), 1)
     assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1)
-    assert.equal(await page.getByRole('navigation', { name: 'Site information' }).getByRole('link').count(), 3)
+    assert.equal(await page.getByRole('navigation', { name: 'Site information' }).getByRole('link').count(), 4)
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, path)
-    const links = page.getByRole('link')
+    const links = page.locator('a:visible, button:visible, summary:visible')
     const count = await links.count()
     for (let i = 0; i < count; i++) {
       await page.keyboard.press('Tab')
@@ -95,7 +96,7 @@ async function checkBooking(browser, width, height) {
   })
   await page.goto(url)
   await page.fill('#contact', 'owner@example.test')
-  for (const selector of ['.actions .primary', '#pilot > .text-action']) {
+  for (const selector of ['.actions .primary', '#pilot > .text-action', '.site-footer [data-booking]']) {
     const link = page.locator(selector)
     assert.equal(await link.getAttribute('href'), event)
     assert.equal((await link.innerText()).trim(), 'Book a demo')
@@ -105,18 +106,19 @@ async function checkBooking(browser, width, height) {
     else await link.press('Enter')
     await Promise.all([response, click])
   }
-  assert.deepEqual(visits, [['GET', event], ['GET', event]])
+  assert.deepEqual(visits, Array(3).fill(['GET', event]))
   assert.deepEqual(counts.filter(([, e]) => e.name !== 'pricing_view'), [
-    [200, { name: 'page_view' }], [200, { name: 'booking_click' }], [200, { name: 'booking_click' }],
+    [200, { name: 'page_view' }], ...Array(3).fill([200, { name: 'booking_click' }]),
   ])
   counts.length = 0
   for (const guide of ['payment-reminder-messages/', 'outstanding-invoice-tracker/']) {
     await page.goto(url + guide)
     const pricing = waitForEvent('pricing_view')
-    await page.getByRole('link', { name: 'Pricing', exact: true }).click()
-    await page.waitForURL(url + '#pricing')
+    if (await page.isVisible('.masthead button')) await page.click('.masthead button')
+    await page.click('#menu a[href="/pricing/"]')
+    await page.waitForURL(url + 'pricing/')
     await pricing
-    await page.click('#pricing a')
+    await page.click('#pricing a[href="/#pilot"]')
     await page.waitForURL(url + '#pilot')
     assert.ok(await page.isEnabled('#pilot-form button'))
   }
@@ -125,9 +127,9 @@ async function checkBooking(browser, width, height) {
   assert.ok(await page.isVisible('#confirm'))
   await started
   assert.deepEqual(counts.map(([, e]) => e.name).sort(),
-    ['demo_started', 'page_view', 'page_view', 'page_view', 'page_view', 'pricing_view', 'pricing_view'])
+    ['demo_started', 'page_view', 'page_view', 'page_view', 'page_view', 'page_view', 'page_view', 'pricing_view', 'pricing_view'])
   await page.close()
-  console.log(width, 'both intercepted booking links, early access and sample passed')
+  console.log(width, 'all three intercepted booking links, early access and sample passed')
 }
 
 async function inspect(browser, width, height, javaScriptEnabled = true) {
@@ -171,13 +173,13 @@ async function inspect(browser, width, height, javaScriptEnabled = true) {
   assert.equal(await page.locator('.invoice').count(), 1)
   assert.equal(await page.locator('.sequence .sketch').count(), 3)
   if (javaScriptEnabled) await capture('')
-  await hit('.masthead a[href="/#pricing"]')
+  await hit('.site-footer a[href="#pricing"]')
   await page.waitForURL(url + '#pricing')
   await checkWidth()
   if (javaScriptEnabled && [390, 1440].includes(width)) {
     await pricing.screenshot({ path: '.preview/renders/pricing-' + width + '.png' })
   }
-  await hit('#pricing a')
+  await hit('#pricing a[href="#pilot"]')
   await page.waitForURL(url + '#pilot')
   await page.waitForSelector('#pilot:focus')
   const summaries = page.locator('#faq summary')
@@ -239,13 +241,11 @@ async function landscapeKeyboard(browser) {
     assert.ok(visibleFocus, 'Keyboard focus obscured on ' + selector)
   }
   await press('Tab', '.masthead .wordmark')
-  await press('Tab', '.masthead a[href="/#pricing"]')
+  await press('Tab', '.masthead button')
   await page.keyboard.press('Enter')
-  await page.waitForURL(url + '#pricing')
-  await press('Tab', '#pricing a')
-  await press('Enter', '#pilot')
-  await press('Tab', '#firstName')
-  await page.focus('.masthead a[href="/#pricing"]')
+  await press('Tab', '#menu a[href="/product/"]')
+  await press('Tab', '#menu a[href="/pricing/"]')
+  await press('Escape', '.masthead button')
   await press('Tab', '.masthead .status')
   await press('Tab', '.actions > .primary')
   await press('Enter', '#pilot')
@@ -272,6 +272,29 @@ try {
     await inspect(browser, ...size)
   }
   await landscapeKeyboard(browser)
+  const mobile = await browser.newPage({ viewport: { width: 320, height: 700 }, hasTouch: true })
+  mobile.setDefaultTimeout(5000)
+  for (const path of ['product/', 'pricing/', 'about/', 'resources/', 'contact/', 'privacy/', 'terms/', 'outstanding-invoice-tracker/', 'payment-reminder-messages/']) {
+    await mobile.goto(url + path)
+    await mobile.tap('.masthead button')
+    assert.ok(await mobile.isVisible('#menu'))
+    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, path)
+    await mobile.keyboard.press('Escape')
+    assert.ok(await mobile.isHidden('#menu'))
+  }
+  assert.equal(await mobile.locator('article textarea').count(), 8)
+  await mobile.locator('article summary').first().tap()
+  await mobile.locator('article textarea').first().fill('Test draft')
+  await mobile.locator('article button').first().tap()
+  await mobile.waitForSelector('article [role=status]:not(:empty)')
+  await mobile.goto(url + 'resources/')
+  const download = mobile.waitForEvent('download')
+  await mobile.tap('a[download]')
+  assert.equal((await download).suggestedFilename(), 'twerz-invoice-tracker.xlsx')
+  await mobile.goto(url)
+  await mobile.tap('.site-footer a[href="/#demo"]')
+  assert.ok(await mobile.isVisible('#confirm'))
+  await mobile.close()
   assert.deepEqual(errors, [])
   await server.close()
   await serve(event)

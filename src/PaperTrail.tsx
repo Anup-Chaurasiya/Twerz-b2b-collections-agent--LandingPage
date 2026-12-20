@@ -62,9 +62,9 @@ export function Receipt() {
         <path d="M0 0h134v133l-11-6-11 6-11-6-11 6-11-6-12 6-12-6-11 6-11-6-11 6-11-6-11 6Z" fill="#fffef9" />
         <text x="14" y="23" fontSize="12">BANK RECEIPT</text>
         <path d="M13 32h108M13 81h108" strokeDasharray="3 4" />
-        <text x="14" y="50" fontSize="12" className="code">TW-1024</text>
+        <text x="14" y="50" fontSize="12" className="code">TW-1025</text>
         <path d="M9 65h108" stroke="#fff1b8" strokeWidth="12" />
-        <text x="14" y="72" fontSize="22">₹1,00,000</text>
+        <text x="14" y="72" fontSize="22">₹30,000</text>
         <path d="M14 94h48M14 101h68M14 108h40" strokeWidth="1" />
       </g>
       <g transform="translate(183 112) rotate(-10)">

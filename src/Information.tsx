@@ -1,5 +1,5 @@
-import { Header } from './App'
-import { Footer, pilotDuration, pilotPrice, proposedPrice } from './LandingSections'
+import { pilotDuration, pilotPrice, proposedPrice } from './LandingSections'
+import { Product, PricingPage, About, Resources } from './Marketing'
 import { pages, type InformationKey } from './pages'
 
 type Inboxes = { support: string; deletion: string }
@@ -9,7 +9,7 @@ function Privacy({ deletion, booking }: Inboxes & { booking: string }) {
   return (
     <>
       <p className="lead">Twerz operates this website. You can try the sample invoice and read the guides without giving us your contact details.</p>
-      <h2>What we save</h2>
+      <h2 id="data-handling">What we save</h2>
       <p>
         When you request early access, we save your first name, business name, email address or phone number,
         the time you submitted the form and any payment delay reason you selected.
@@ -17,7 +17,7 @@ function Privacy({ deletion, booking }: Inboxes & { booking: string }) {
         We may record a confirmed booking, whether you attended and whether you agreed to a pilot.
       </p>
       <p>
-        When measurement is enabled, we count page views, sample starts, pricing views, booking link clicks and new requests to see how people use this site.
+        Cloudflare Web Analytics collects page traffic and performance information separately. When Twerz measurement is enabled, we count page views, sample starts, pricing views, booking link clicks and new requests to see how people use this site.
         These totals contain no contact details, page addresses or invoice amounts. We don’t use tracking cookies.
       </p>
       <h2>Who receives your request?</h2>
@@ -42,7 +42,11 @@ function Privacy({ deletion, booking }: Inboxes & { booking: string }) {
       <p>
         Our retention period for an early-access request and its follow-up records is 90 days from your original submission.
         Submitting the same contact again doesn’t restart that period. After 90 days, we stop using your record
-        and scheduled cleanup removes it and its tasks. Private encrypted backups expire 30 days from the creation of each backup.
+        and remove it and its tasks during cleanup.
+      </p>
+      <p>
+        We use Cloudflare D1 Time Travel to recover records from the past seven days.
+        We may also make encrypted backups manually. We delete each manual backup within 30 days of creation.
       </p>
       <p>
         Email <a href={'mailto:' + deletion}>{deletion}</a> to stop follow-up or ask us to delete your request.
@@ -50,9 +54,9 @@ function Privacy({ deletion, booking }: Inboxes & { booking: string }) {
       </p>
       <p>
         We verify that you control the original email address or phone number before deleting your request.
-        We remove verified requests from active records. A backup may still contain a copy until it expires.
-        We keep a coded record of removal or opt-out for the backup period
-        so a restore won’t put your request back into use.
+        We remove verified requests from active records. Recovery history and existing backups may still contain a copy
+        until they expire. We keep a coded record of removal or opt-out for 30 days and reapply these choices
+        before using restored records.
       </p>
     </>
   )
@@ -73,27 +77,29 @@ function Terms() {
         Selected businesses pay {pilotPrice} for {pilotDuration} from onboarding.
       </p>
       <p>
-        You choose whether to continue. The proposed price is {proposedPrice}.
+        The pilot ends on day 30. You choose whether to continue. The proposed price is {proposedPrice}.
         No card is required and there are no automatic charges.
       </p>
       <p>
-        See <a href="/#pricing">pilot pricing</a> or <a href={pages.contact.path}>contact Twerz</a> with questions.
+        See <a href="/pricing/">pilot pricing</a> or <a href={pages.contact.path}>contact Twerz</a> with questions.
         Our <a href={pages.privacy.path}>privacy notice</a> explains how we use your details.
       </p>
     </>
   )
 }
 
-function Contact({ support, deletion }: Inboxes) {
+function Contact({ support, deletion, booking }: Inboxes & { booking: string }) {
   return (
     <>
       <p className="lead">
         For help with Twerz or questions about the pilot, email <a href={'mailto:' + support}>{support}</a>.
       </p>
-      <h2>Privacy and deletion</h2>
+      <p>Anup reviews early-access requests. For a conversation about a missed payment date, <a href="/#pilot">request early access</a>. A request doesn’t guarantee an invitation or a reply by a specific date.</p>
+      {booking && <p><a href={booking} data-booking="">Book a demo</a> to walk through the fictional invoice with Anup.</p>}
+      <h2 id="privacy">Privacy and deletion</h2>
       <p>
         Email <a href={'mailto:' + deletion}>{deletion}</a> to stop follow-up or request deletion.
-        Include the email address or phone number you used for early access.
+        Include the email address or phone number you used for early access. Anup will check that you control it before removing the request.
       </p>
       <p>Please leave out buyer details, invoices and bank information.</p>
       <p>Read the <a href={pages.privacy.path}>privacy notice</a> and <a href={pages.terms.path}>pilot terms</a>.</p>
@@ -101,17 +107,20 @@ function Contact({ support, deletion }: Inboxes) {
   )
 }
 
+const headings: Partial<Record<InformationKey, string>> = {
+  product: 'Which overdue bill needs a call today?',
+  pricing: 'Pilot and pricing',
+  about: 'About Twerz',
+  resources: 'Payment follow-up tools',
+}
+
 export function Information({ id, support, deletion, booking }: Inboxes & { id: InformationKey; booking: string }) {
-  const Content = { privacy: Privacy, terms: Terms, contact: Contact }[id]
+  const Content = { product: Product, pricing: PricingPage, about: About, resources: Resources, privacy: Privacy, terms: Terms, contact: Contact }[id]
   return (
-    <>
-      <Header />
-      <main className="guide information container">
-        <nav aria-label="Breadcrumb"><a href="/">Twerz</a> / {pages[id].label}</nav>
-        <h1>{pages[id].label}</h1>
-        <Content support={support} deletion={deletion} booking={booking} />
-      </main>
-      <Footer />
-    </>
+    <main className="guide information container" id={id === 'pricing' ? id : undefined}>
+      <nav aria-label="Breadcrumb"><a href="/">Twerz</a> / {pages[id].label}</nav>
+      <h1>{headings[id] ?? pages[id].label}</h1>
+      <Content support={support} deletion={deletion} booking={booking} />
+    </main>
   )
 }
